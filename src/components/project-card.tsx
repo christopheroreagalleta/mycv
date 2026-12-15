@@ -10,9 +10,15 @@ type ProjectCardProps = {
   project: Project;
 };
 
+function getYoutubeThumbnail(url?: string): string | null {
+  if (!url) return null;
+  const match = url.match(/(?:youtube\.com\/(?:embed|watch\?v=)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return match ? `https://img.youtube.com/vi/${match[1]}/hqdefault.jpg` : null;
+}
+
 export function ProjectCard({ project }: ProjectCardProps) {
-  const isVideo = project.src && (project.src.includes('youtube') || project.src.includes('youtu.be'));
-  const imageUrl = project.src && !isVideo ? project.src : null;
+  const isVideo = Boolean(project.src && (project.src.includes('youtube') || project.src.includes('youtu.be')));
+  const imageUrl = isVideo ? getYoutubeThumbnail(project.src) : (project.src || null);
   const PrimaryIcon = project.technologies[0] ? getIcon(project.technologies[0].icon) : Layers;
 
   return (

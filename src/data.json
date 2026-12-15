@@ -1,8 +1,8 @@
 {
   "portfolio_metadata": {
     "owner": "Christopher Orea",
-    "version": "4.3.0",
-    "last_updated": "2026-12-11",
+    "version": "4.4.0",
+    "last_updated": "2026-12-15",
     "language": "en"
   },
   "profile": {
@@ -37,7 +37,7 @@
       "label": "Projects"
     },
     {
-      "id": "experience", 
+      "id": "experience",
       "label": "Experience"
     },
     {
@@ -702,6 +702,37 @@
     "description": "A selection of my best work, from enterprise AI solutions to open-source contributions and social impact projects.",
     "projects": [
       {
+        "id": "qwen35-gguf-decision-probes",
+        "title": "Qwen 3.5 GGUF Layer Dissection & L20 Decision Probes",
+        "year": 2026,
+        "category": "Mechanistic Interpretability & Efficient AI",
+        "description": "Built a zero-framework mmap GGUF reader and PyTorch CUDA (RTX 5050, cu128) layer-sweep engine to dissect Qwen 3.5 9B across all 32 layers—identifying L16 as the optimal OOD/anomaly gate, L20 as the peak decision/RAG representation, and L28-L32 as vocabulary-rotation layers that degrade classification. Published 4 lightweight linear decision heads (.safetensors) on Hugging Face along with an interactive HTML layer explorer and executive storytelling deck.",
+        "src": "https://raw.githubusercontent.com/christopherorea/qwen35-gguf-layer-flow/main/datos/capturas_post/1_L24_diagrama_y_curvas.png",
+        "tech_stack": [
+          "PyTorch CUDA (cu128)",
+          "GGUF / mmap",
+          "NumPy & SciPy",
+          "Linear Probing (Ridge / Softmax)",
+          "Hugging Face (safetensors)",
+          "Latent RAG"
+        ],
+        "links": [
+          {
+            "type": "GitHub (Probes)",
+            "url": "https://github.com/christopherorea/local-decision-probe"
+          },
+          {
+            "type": "GitHub (Layer Flow)",
+            "url": "https://github.com/christopherorea/qwen35-gguf-layer-flow"
+          },
+          {
+            "type": "Hugging Face",
+            "url": "https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20"
+          }
+        ],
+        "business_impact": "Achieved 98.3% accuracy (Macro-F1 0.983, AUROC 0.999, ECE 0.030) on deepset/prompt-injections vs. 69.8% zero-shot JSON prompting on the same model, and 95.8% vs. 91.7% on routing—cutting compute by ~37.5% by stopping inference at Layer 20."
+      },
+      {
         "id": "ontology-creator",
         "title": "Ontology MCP Generator & Epistemic Digital Twin",
         "year": 2026,
@@ -723,29 +754,6 @@
             "url": "https://lnkd.in/p/eZszJ6Kb"
           }
         ]
-      },
-      {
-        "id": "wrapper-learning-mcp",
-        "title": "Wrapper Learning | Persistent Memory & MCP Reader",
-        "year": 2026,
-        "category": "Agentic Infrastructure & Developer Tools",
-        "description": "Built an agnostic, containerized personal knowledge engine that separates code from user data—exposing a live web reader with Mermaid diagrams and text-to-speech alongside a Streamable HTTP MCP server for AI agents.",
-        "tech_stack": [
-          "Python",
-          "MCP (Model Context Protocol)",
-          "Docker Compose",
-          "Flask",
-          "Mermaid.js",
-          "Web Speech API",
-          "Zero-PII Architecture"
-        ],
-        "links": [
-          {
-            "type": "GitHub",
-            "url": "https://github.com/christopherorea/wrapper_learning"
-          }
-        ],
-        "business_impact": "Enables persistent, air-gapped memory, reusable agent skills, and live source inspection across AI coding assistants without vendor lock-in or data leakage."
       },
       {
         "id": "mcp-core-contribution",
@@ -786,6 +794,49 @@
           }
         ],
         "business_impact": "Recovered 6.2x explained variance in contact-center sentiment (R² 4.83% to 29.80%) and boosted 5-fold CV generalization by +12.5 pts."
+      },
+      {
+        "id": "kg-creator",
+        "title": "Knowledge Graph Explorer and Creator",
+        "year": 2026,
+        "category": "Enterprise AI Solutions",
+        "description": "Built a Neo4j knowledge graph to structure videos, reports, and research on the Iran-Israel conflict, revealing relationships across disparate sources.",
+        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/Ontology%20and%20Knowledge%20Graph%20Builder.jpg",
+        "tech_stack": [
+          "Neo4j",
+          "NLP",
+          "Knowledge Graph",
+          "Digital Twins"
+        ],
+        "links": [
+          {
+            "type": "Article",
+            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7439863922809065472/"
+          }
+        ]
+      },
+      {
+        "id": "wrapper-learning-mcp",
+        "title": "Wrapper Learning | Persistent Memory & MCP Reader",
+        "year": 2026,
+        "category": "Agentic Infrastructure & Developer Tools",
+        "description": "Built an agnostic, containerized personal knowledge engine that separates code from user data—exposing a live web reader with Mermaid diagrams and text-to-speech alongside a Streamable HTTP MCP server for AI agents.",
+        "tech_stack": [
+          "Python",
+          "MCP (Model Context Protocol)",
+          "Docker Compose",
+          "Flask",
+          "Mermaid.js",
+          "Web Speech API",
+          "Zero-PII Architecture"
+        ],
+        "links": [
+          {
+            "type": "GitHub",
+            "url": "https://github.com/christopherorea/wrapper_learning"
+          }
+        ],
+        "business_impact": "Enables persistent, air-gapped memory, reusable agent skills, and live source inspection across AI coding assistants without vendor lock-in or data leakage."
       },
       {
         "id": "mcp-client-latam",
@@ -833,22 +884,192 @@
         ]
       },
       {
-        "id": "kg-creator",
-        "title": "Knowledge Graph Explorer and Creator",
-        "year": 2026,
+        "id": "consultor-ia-core",
+        "title": "Consultor-IA.tech",
+        "year": 2023,
         "category": "Enterprise AI Solutions",
-        "description": "Built a Neo4j knowledge graph to structure videos, reports, and research on the Iran-Israel conflict, revealing relationships across disparate sources.",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/Ontology%20and%20Knowledge%20Graph%20Builder.jpg",
+        "src": "https://miro.medium.com/v2/resize:fit:720/format:webp/1*M9WLen-vqtTwsZvueLBv0Q.jpeg",
+        "description": "Led the delivery of custom, security-first AI solutions focused on streamlining client operations.",
         "tech_stack": [
+          "Vertex AI",
+          "HuggingFace",
           "Neo4j",
-          "NLP",
-          "Knowledge Graph",
-          "Digital Twins"
+          "Docker"
         ],
         "links": [
           {
-            "type": "Article",
-            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7439863922809065472/"
+            "type": "Live Demo",
+            "url": "https://consultor-ia.tech"
+          }
+        ]
+      },
+      {
+        "id": "adike-legaltech",
+        "title": "A-Diké: LegalTech Platform",
+        "year": 2023,
+        "src": "https://consultor-ia.tech/wp-content/uploads/2025/10/adike.jpg",
+        "category": "LegalTech",
+        "description": "Built a LegalTech platform for Latin America that connects Knowledge Graphs with real court rulings to make legal research accessible in plain language.",
+        "tech_stack": [
+          "Knowledge Graph",
+          "RAG Architecture",
+          "Semantic Search",
+          "LLMs",
+          "Vector Databases"
+        ],
+        "links": [
+          {
+            "type": "Live Demo",
+            "url": "https://consultor-ia.tech/iniciativas/"
+          }
+        ]
+      },
+      {
+        "id": "nasa-hackathon",
+        "title": "NASA Hackathon: Mission Critical RAG",
+        "category": "High-Pressure R&D",
+        "description": "Built and deployed a Neo4j Knowledge Graph in 24 hours to audit sensor data in real time against NASA safety standards.",
+        "business_impact": "Enabled real-time auditing of sensors against NASA safety standards, with direct impact on critical decision-making.",
+        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/galactic.jpg",
+        "tech_stack": [
+          "Knowledge Graph",
+          "Neo4j",
+          "RAG Architecture"
+        ]
+      },
+      {
+        "id": "xook-ai",
+        "title": "Xook AI",
+        "category": "Enterprise Automation",
+        "description": "Built a media automation platform combining news categorization, generative video, a web app, and a WhatsApp newsletter bot.",
+        "business_impact": "Automated critical processes, delivering $1M MXN in ROI through operational resource optimization.",
+        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/aitana.png",
+        "tech_stack": [
+          "Generative Video",
+          "WhatsApp API",
+          "NLP",
+          "Python"
+        ]
+      },
+      {
+        "id": "violentometro-ai",
+        "title": "Violentómetro: Prevention AI",
+        "year": 2024,
+        "category": "Social Impact / AI Safety",
+        "description": "Built an AI triage system that spots early warning signs of abuse in voice and chat conversations to connect people with timely support.",
+        "tech_stack": [
+          "Voice AI",
+          "NLP Classification",
+          "Automated Triage"
+        ],
+        "links": [
+          {
+            "type": "Live Demo",
+            "url": "https://consultor-ia.tech/iniciativas/"
+          }
+        ]
+      },
+      {
+        "id": "fruitful-life-ai",
+        "title": "Fruitful Life: Emotion AI",
+        "category": "Health Tech",
+        "description": "I conceived and led the development of a mental health awareness app leveraging facial emotion recognition to combat stigma through early intervention. Reached the semifinals at the inaugural Code Launch Mexico hackathon, securing validated feedback from 14 active users to refine the core logic.",
+        "src": "https://consultor-ia.tech/wp-content/uploads/2025/10/Captura-de-pantalla-2025-10-06-045520.png",
+        "tech_stack": [
+          "Computer Vision",
+          "Emotion Detection",
+          "PWA",
+          "Facial Expression Recognition"
+        ]
+      },
+      {
+        "id": "gdg-speaker-mexico",
+        "title": "GDG Speaker: AI Evangelism",
+        "year": 2023,
+        "category": "AI Advocacy",
+        "description": "Spoke at Google Developer Groups across Mexico on building and shipping LLM applications faster with Vertex AI.",
+        "src": "https://www.youtube.com/embed/AJ1rG6ZATP4",
+        "tech_stack": [
+          "Vertex AI",
+          "LLMs",
+          "GCloud"
+        ],
+        "links": [
+          {
+            "type": "GDG Event",
+            "url": "https://gdg.community.dev/events/details/google-gdg-hermosillo-presents-gdg-hermosillo-react-firebase-and-ai-with-gcloud/"
+          },
+          {
+            "type": "Talks Playlist",
+            "url": "https://www.youtube.com/watch?v=Tgg2SludF38&list=PLnv6QfOebpsJFhWvHjUeMX7oC521725Vx"
+          }
+        ]
+      },
+      {
+        "id": "mirai-innovation-mentor",
+        "title": "Mirai Innovation: Strategic AI Advisor & Mentor",
+        "year": 2023,
+        "category": "Research and Development",
+        "description": "I served as a strategic AI advisor and mentor for Mirai Innovation (Mexico/Japan). I led the technical development and strategic planning for 18 complex projects assigned to students, providing full supervision and technical validation. Additionally, I spearheaded AI applications for the public sector and delivered 10+ workshops at EMFUTECH 2023 in Japan covering xAI, MLOps, and NLP.",
+        "src": "https://www.youtube.com/embed/I8s1B7-Ra9o",
+        "tech_stack": [
+          "Ethical AI",
+          "Reinforcement Learning",
+          "MLOps",
+          "Computer Vision"
+        ],
+        "links": [
+          {
+            "type": "EMFUTECH Japan",
+            "url": "https://www.mirai-innovation-lab.com/emfutech-japan-2023/"
+          },
+          {
+            "type": "10 Workshops",
+            "url": "https://www.youtube.com/shorts/Gcjlz4APKxo"
+          },
+          {
+            "type": "Radio Interview",
+            "url": "https://www.youtube.com/watch?v=U-yBA6DEisg"
+          }
+        ]
+      },
+      {
+        "id": "brain-art-studio",
+        "title": "Brain-Based Dynamic Art Studio",
+        "year": 2023,
+        "category": "Neuroscience & Generative AI",
+        "description": "Created a VR experience that turns brainwave-driven emotions into live generative art—selected to represent Mirai Innovation at Expo Osaka 2025.",
+        "src": "https://miro.medium.com/v2/resize:fit:720/format:webp/0*TvCUCufWE-uQqJw9.png",
+        "tech_stack": [
+          "BMI (Brain-Machine Interface)",
+          "Generative AI",
+          "Blockchain",
+          "NFTs"
+        ],
+        "links": [
+          {
+            "type": "Demo",
+            "url": "https://www.youtube.com/shorts/xk-o9SL6oFQ"
+          }
+        ]
+      },
+      {
+        "id": "emfutech-2022-japan",
+        "title": "EMFUTECH 2022: Emerging Tech Immersion",
+        "year": 2022,
+        "category": "R&D Training",
+        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/chris-1000h.jpg",
+        "description": "Selected among Mexico's top 18 participants for a 3-month R&D immersion in Japan focused on Robotics, AR/VR, and AI.",
+        "tech_stack": [
+          "Robotics",
+          "AR/VR",
+          "Blockchain",
+          "AI"
+        ],
+        "links": [
+          {
+            "type": "Interview",
+            "url": "https://issuu.com/diarioplazajuarez_/docs/06-03-23/13"
           }
         ]
       },
@@ -904,6 +1125,19 @@
         ]
       },
       {
+        "id": "ai-social-media",
+        "title": "AI Social Media Engine (The DECK)",
+        "category": "Generative AI",
+        "description": "I developed and was responsible for an award-winning content generation solution using custom embedding models. Featured by the Mexican Secretariat of Public Education (SEP) for its technological impact.",
+        "business_impact": "Re-engineered the solution for speed and cost-effectiveness, securing further seed funding, with strategic ownership over product evolution.",
+        "src": "https://www.youtube.com/embed/ZgW3N6i3PzE",
+        "tech_stack": [
+          "Custom Embeddings",
+          "Vector Similarity",
+          "Data Analytics"
+        ]
+      },
+      {
         "id": "youtube-semantic-extractor",
         "title": "YouTube Semantic Extractor",
         "year": 2023,
@@ -918,209 +1152,6 @@
           {
             "type": "Store",
             "url": "https://chromewebstore.google.com/detail/youtube-x-gcloud-transcri/jfkenhajfohdlbkelclafogeppnaopif"
-          }
-        ]
-      },
-      {
-        "id": "consultor-ia-core",
-        "title": "Consultor-IA.tech",
-        "year": 2023,
-        "category": "Enterprise AI Solutions",
-        "src": "https://miro.medium.com/v2/resize:fit:720/format:webp/1*M9WLen-vqtTwsZvueLBv0Q.jpeg",
-        "description": "Led the delivery of custom, security-first AI solutions focused on streamlining client operations.",
-        "tech_stack": [
-          "Vertex AI",
-          "HuggingFace",
-          "Neo4j",
-          "Docker"
-        ],
-        "links": [
-          {
-            "type": "Live Demo",
-            "url": "https://consultor-ia.tech"
-          }
-        ]
-      },
-      {
-        "id": "violentometro-ai",
-        "title": "Violentómetro: Prevention AI",
-        "year": 2024,
-        "category": "Social Impact / AI Safety",
-        "description": "Built an AI triage system that spots early warning signs of abuse in voice and chat conversations to connect people with timely support.",
-        "tech_stack": [
-          "Voice AI",
-          "NLP Classification",
-          "Automated Triage"
-        ],
-        "links": [
-          {
-            "type": "Live Demo",
-            "url": "https://consultor-ia.tech/iniciativas/"
-          }
-        ]
-      },
-      {
-        "id": "adike-legaltech",
-        "title": "A-Diké: LegalTech Platform",
-        "year": 2023,
-        "src": "https://consultor-ia.tech/wp-content/uploads/2025/10/adike.jpg",
-        "category": "LegalTech",
-        "description": "Built a LegalTech platform for Latin America that connects Knowledge Graphs with real court rulings to make legal research accessible in plain language.",
-        "tech_stack": [
-          "Knowledge Graph",
-          "RAG Architecture",
-          "Semantic Search",
-          "LLMs",
-          "Vector Databases"
-        ],
-        "links": [
-          {
-            "type": "Live Demo",
-            "url": "https://consultor-ia.tech/iniciativas/"
-          }
-        ]
-      },
-      {
-        "id": "nasa-hackathon",
-        "title": "NASA Hackathon: Mission Critical RAG",
-        "category": "High-Pressure R&D",
-        "description": "Built and deployed a Neo4j Knowledge Graph in 24 hours to audit sensor data in real time against NASA safety standards.",
-        "business_impact": "Enabled real-time auditing of sensors against NASA safety standards, with direct impact on critical decision-making.",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/galactic.jpg",
-        "tech_stack": [
-          "Knowledge Graph",
-          "Neo4j",
-          "RAG Architecture"
-        ]
-      },
-      {
-        "id": "xook-ai",
-        "title": "Xook AI",
-        "category": "Enterprise Automation",
-        "description": "Built a media automation platform combining news categorization, generative video, a web app, and a WhatsApp newsletter bot.",
-        "business_impact": "Automated critical processes, delivering $1M MXN in ROI through operational resource optimization.",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/aitana.png",
-        "tech_stack": [
-          "Generative Video",
-          "WhatsApp API",
-          "NLP",
-          "Python"
-        ]
-      },
-      {
-        "id": "ai-social-media",
-        "title": "AI Social Media Engine (The DECK)",
-        "category": "Generative AI",
-        "description": "I developed and was responsible for an award-winning content generation solution using custom embedding models. Featured by the Mexican Secretariat of Public Education (SEP) for its technological impact.",
-        "business_impact": "Re-engineered the solution for speed and cost-effectiveness, securing further seed funding, with strategic ownership over product evolution.",
-        "src": "https://www.youtube.com/embed/ZgW3N6i3PzE",
-        "tech_stack": [
-          "Custom Embeddings",
-          "Vector Similarity",
-          "Data Analytics"
-        ]
-      },
-      {
-        "id": "fruitful-life-ai",
-        "title": "Fruitful Life: Emotion AI",
-        "category": "Health Tech",
-        "description": "I conceived and led the development of a mental health awareness app leveraging facial emotion recognition to combat stigma through early intervention. Reached the semifinals at the inaugural Code Launch Mexico hackathon, securing validated feedback from 14 active users to refine the core logic.",
-        "src": "https://consultor-ia.tech/wp-content/uploads/2025/10/Captura-de-pantalla-2025-10-06-045520.png",
-        "tech_stack": [
-          "Computer Vision",
-          "Emotion Detection",
-          "PWA",
-          "Facial Expression Recognition"
-        ]
-      },
-      {
-        "id": "mirai-innovation-mentor",
-        "title": "Mirai Innovation: Strategic AI Advisor & Mentor",
-        "year": 2023,
-        "category": "Research and Development",
-        "description": "I served as a strategic AI advisor and mentor for Mirai Innovation (Mexico/Japan). I led the technical development and strategic planning for 18 complex projects assigned to students, providing full supervision and technical validation. Additionally, I spearheaded AI applications for the public sector and delivered 10+ workshops at EMFUTECH 2023 in Japan covering xAI, MLOps, and NLP.",
-        "src": "https://www.youtube.com/embed/I8s1B7-Ra9o",
-        "tech_stack": [
-          "Ethical AI",
-          "Reinforcement Learning",
-          "MLOps",
-          "Computer Vision"
-        ],
-        "links": [
-          {
-            "type": "EMFUTECH Japan",
-            "url": "https://www.mirai-innovation-lab.com/emfutech-japan-2023/"
-          },
-          {
-            "type": "10 Workshops",
-            "url": "https://www.youtube.com/shorts/Gcjlz4APKxo"
-          },
-          {
-            "type": "Radio Interview",
-            "url": "https://www.youtube.com/watch?v=U-yBA6DEisg"
-          }
-        ]
-      },
-      {
-        "id": "gdg-speaker-mexico",
-        "title": "GDG Speaker: AI Evangelism",
-        "year": 2023,
-        "category": "AI Advocacy",
-        "description": "Spoke at Google Developer Groups across Mexico on building and shipping LLM applications faster with Vertex AI.",
-        "src": "https://www.youtube.com/embed/AJ1rG6ZATP4",
-        "tech_stack": [
-          "Vertex AI",
-          "LLMs",
-          "GCloud"
-        ],
-        "links": [
-          {
-            "type": "GDG Event",
-            "url": "https://gdg.community.dev/events/details/google-gdg-hermosillo-presents-gdg-hermosillo-react-firebase-and-ai-with-gcloud/"
-          },
-          {
-            "type": "Talks Playlist",
-            "url": "https://www.youtube.com/watch?v=Tgg2SludF38&list=PLnv6QfOebpsJFhWvHjUeMX7oC521725Vx"
-          }
-        ]
-      },
-      {
-        "id": "brain-art-studio",
-        "title": "Brain-Based Dynamic Art Studio",
-        "year": 2023,
-        "category": "Neuroscience & Generative AI",
-        "description": "Created a VR experience that turns brainwave-driven emotions into live generative art—selected to represent Mirai Innovation at Expo Osaka 2025.",
-        "src": "https://miro.medium.com/v2/resize:fit:720/format:webp/0*TvCUCufWE-uQqJw9.png",
-        "tech_stack": [
-          "BMI (Brain-Machine Interface)",
-          "Generative AI",
-          "Blockchain",
-          "NFTs"
-        ],
-        "links": [
-          {
-            "type": "Demo",
-            "url": "https://www.youtube.com/shorts/xk-o9SL6oFQ"
-          }
-        ]
-      },
-      {
-        "id": "emfutech-2022-japan",
-        "title": "EMFUTECH 2022: Emerging Tech Immersion",
-        "year": 2022,
-        "category": "R&D Training",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/chris-1000h.jpg",
-        "description": "Selected among Mexico's top 18 participants for a 3-month R&D immersion in Japan focused on Robotics, AR/VR, and AI.",
-        "tech_stack": [
-          "Robotics",
-          "AR/VR",
-          "Blockchain",
-          "AI"
-        ],
-        "links": [
-          {
-            "type": "Interview",
-            "url": "https://issuu.com/diarioplazajuarez_/docs/06-03-23/13"
           }
         ]
       },
