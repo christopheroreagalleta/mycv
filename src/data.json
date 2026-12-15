@@ -718,6 +718,10 @@
         ],
         "links": [
           {
+            "type": "Medium Article",
+            "url": "https://medium.com/@thcookieh/llms-decide-before-they-speak-what-i-found-after-opening-4-open-weight-models-on-a-single-laptop-e90bddde6965"
+          },
+          {
             "type": "GitHub (Benchmarks)",
             "url": "https://github.com/christopherorea/local-decision-probe"
           },
