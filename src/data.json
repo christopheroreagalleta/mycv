@@ -756,24 +756,6 @@
         ]
       },
       {
-        "id": "mcp-core-contribution",
-        "title": "MCP SDK: Core Contribution",
-        "year": 2026,
-        "category": "Open Source Engineering",
-        "description": "Investigated and documented browser session persistence issues in the official MCP TypeScript SDK, helping identify interoperability problems between browser transports, session negotiation, and protocol reconnection behavior.",
-        "tech_stack": [
-          "TypeScript",
-          "MCP",
-          "Distributed Systems"
-        ],
-        "links": [
-          {
-            "type": "Pull Request",
-            "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/1591"
-          }
-        ]
-      },
-      {
         "id": "multivariate-data-auditing",
         "title": "Multivariate Data Auditing Framework",
         "year": 2026,
@@ -880,6 +862,24 @@
           {
             "type": "Website",
             "url": "https://christopherorea.github.io/lau-join-now"
+          }
+        ]
+      },
+      {
+        "id": "mcp-core-contribution",
+        "title": "MCP SDK: Session Persistence Diagnosis",
+        "year": 2026,
+        "category": "Open Source Engineering",
+        "description": "Investigated and documented browser session persistence issues in the official MCP TypeScript SDK, contributing technical context and reproduction insights around browser transports, session negotiation, and reconnection behavior.",
+        "tech_stack": [
+          "TypeScript",
+          "MCP",
+          "Distributed Systems"
+        ],
+        "links": [
+          {
+            "type": "Pull Request",
+            "url": "https://github.com/modelcontextprotocol/typescript-sdk/pull/1591"
           }
         ]
       },
