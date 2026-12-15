@@ -742,7 +742,7 @@
             "url": "https://huggingface.co/GalletaFeliz/deepseek-v2-16b-moe-decision-heads"
           }
         ],
-        "business_impact": "In 20/24 sweeps (83.3%), intermediate layers beat or tied the final layer. On deepset/prompt-injections: Qwen 3.5 L20 reached 98.3% (vs. 69.8% JSON prompting), Gemma 4 L24 reached 95.7% (final L42: 80.2%), Llama 3.1 L4 reached 94.8%, and DeepSeek V2 L12 reached 87.1%—saving 35–45% of layers on local GPUs."
+        "business_impact": "In 20/24 cross-architecture sweeps (83.3%), intermediate layers beat or tied the final layer. On deepset/prompt-injections: Qwen 3.5 L20 reached 98.3% (vs. 69.8% JSON prompting), Gemma 4 L24 reached 95.7%, Llama 3.1 L4 reached 94.8%, and DeepSeek V2 L12 reached 87.1%. On extended validation with a private adapted architecture (Qwen 3.5, supervised probes vs. zero-shot frontier baselines): XSTest reached 96.8% / 0.990 AUROC (-50% layers), CLINC150-OOD reached 92.0% / 0.957 AUROC (-75% layers), Banking77-10 reached 92.5% (-62.5% layers), and Beans HD reached 91.7% (+5.0 pts over standalone vision)."
       },
       {
         "id": "ontology-creator",
