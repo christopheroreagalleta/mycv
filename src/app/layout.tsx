@@ -1,26 +1,24 @@
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster";
+import { PORTFOLIO_DATA } from "@/lib/data";
 import "./globals.css";
 import Script from "next/script";
 
+const SITE_URL = "https://christopherorea.github.io/mycv";
+const { profile, site } = PORTFOLIO_DATA;
+const SITE_TITLE = `${profile.name} — ${profile.title}`;
+
 export const metadata: Metadata = {
-  title: "@THCOOKIEH",
-  description: "A modern developer portfolio.",
+  title: SITE_TITLE,
+  description: profile.tagline,
   verification: {
     google: "-1DyVJ-M8aFWLZwW19jXV0pXyfod6HWuWPs2ijhTYHk",
   },
   openGraph: {
-    title: "@THCOOKIEH",
-    description: "A modern developer portfolio.",
-    url: "https://thcookieh.dev",
-    siteName: "@THCOOKIEH",
-    images: [
-      {
-        url: "https://thcookieh.dev/og-image.png",
-        width: 1200,
-        height: 630,
-      },
-    ],
+    title: SITE_TITLE,
+    description: profile.tagline,
+    url: SITE_URL,
+    siteName: `${profile.name} (${site.brandName})`,
     locale: "en_US",
     type: "website",
   },
@@ -34,20 +32,25 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { professional_experience } = PORTFOLIO_DATA;
+  const sameAs = [
+    profile.contact.linkedin,
+    profile.contact.github,
+    profile.contact.huggingface,
+    profile.contact.medium,
+  ].filter((url): url is string => Boolean(url));
+
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "THCOOKIEH",
-    "url": "https://thcookieh.dev",
-    "image": "https://thcookieh.dev/og-image.png",
-    "sameAs": [
-      "https://www.linkedin.com/in/thcookieh/",
-      "https://github.com/thcookieh",
-    ],
-    "jobTitle": "Software Engineer",
+    "name": profile.name,
+    "alternateName": ["Chris Galleta", "christopherorea", "GalletaFeliz", site.brandName],
+    "url": SITE_URL,
+    "sameAs": sameAs,
+    "jobTitle": profile.title,
     "worksFor": {
       "@type": "Organization",
-      "name": "THCOOKIEH"
+      "name": professional_experience[0]?.company ?? "Blend"
     }
   };
 

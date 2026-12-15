@@ -12,6 +12,7 @@ export type ProfileContact = {
   linkedin: string;
   github: string;
   medium: string;
+  huggingface?: string;
   resume_url: string;
 };
 
