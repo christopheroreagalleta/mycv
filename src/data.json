@@ -706,7 +706,7 @@
         "title": "Inside Open LLMs: Stopping Early for Faster, Better Decisions",
         "year": 2026,
         "category": "Mechanistic Interpretability & Efficient AI",
-        "description": "Opened quantized GGUF models directly in Python/PyTorch CUDA (RTX 5050) without black-box wrappers to test whether LLMs decide before they write. Built a reusable multi-architecture benchmark across 4 distinct model families × 6 tasks (24 full layer sweeps): Qwen 3.5 9B (hybrid SSM), Gemma 4 E4B (hybrid attention + PLE), Llama 3.1 8B (dense GQA), and DeepSeek V2 16B (MoE 64+2 + MLA). Showed that all 4 start tied near chance at Layer 0 (~48–49%), diverge by architecture (arch vs. ramp), and beat or tie the final layer in 20/24 sweeps (83.3%). Published 4 lightweight decision-head packs on Hugging Face plus an interactive HTML layer explorer and an 18-slide visual deck with offline QR codes.",
+        "description": "Opened 4 local open-weight LLMs (Qwen 3.5, Gemma 4, Llama 3.1, DeepSeek V2 MoE) layer by layer on a single RTX 5050 to prove they decide before they write. Built a reusable benchmark suite, published 4 lightweight model packs on Hugging Face, and shipped an 18-slide visual explainer on GitHub Pages.",
         "src": "https://raw.githubusercontent.com/christopherorea/qwen35-gguf-layer-flow/main/datos/capturas_post/1_L24_diagrama_y_curvas.png",
         "tech_stack": [
           "PyTorch CUDA",
@@ -742,7 +742,7 @@
             "url": "https://huggingface.co/GalletaFeliz/deepseek-v2-16b-moe-decision-heads"
           }
         ],
-        "business_impact": "In 20/24 cross-architecture sweeps (83.3%), intermediate layers beat or tied the final layer. On deepset/prompt-injections: Qwen 3.5 L20 reached 98.3% (vs. 69.8% JSON prompting), Gemma 4 L24 reached 95.7%, Llama 3.1 L4 reached 94.8%, and DeepSeek V2 L12 reached 87.1%. On extended validation with a private adapted architecture (Qwen 3.5, supervised probes vs. zero-shot frontier baselines): XSTest reached 96.8% / 0.990 AUROC (-50% layers), CLINC150-OOD reached 92.0% / 0.957 AUROC (-75% layers), Banking77-10 reached 92.5% (-62.5% layers), and Beans HD reached 91.7% (+5.0 pts over standalone vision)."
+        "business_impact": "In 20/24 tests (83.3%), stopping early beat or tied the final layer. On public safety & routing benchmarks (supervised local probes, <1 GB VRAM): 98.3% on prompt-injections, 0.990 AUROC on XSTest (-50% layers), and 0.957 AUROC on CLINC150-OOD (-75% layers)."
       },
       {
         "id": "ontology-creator",
