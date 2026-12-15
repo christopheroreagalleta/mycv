@@ -703,22 +703,22 @@
     "projects": [
       {
         "id": "qwen35-gguf-decision-probes",
-        "title": "Qwen 3.5 GGUF Layer Dissection & L20 Decision Probes",
+        "title": "Inside Open LLMs: Stopping Early for Faster, Better Decisions",
         "year": 2026,
         "category": "Mechanistic Interpretability & Efficient AI",
-        "description": "Built a zero-framework mmap GGUF reader and PyTorch CUDA (RTX 5050, cu128) layer-sweep engine to dissect Qwen 3.5 9B across all 32 layers—identifying L16 as the optimal OOD/anomaly gate, L20 as the peak decision/RAG representation, and L28-L32 as vocabulary-rotation layers that degrade classification. Published 4 lightweight linear decision heads (.safetensors) on Hugging Face along with an interactive HTML layer explorer and executive storytelling deck.",
+        "description": "Opened quantized GGUF models directly in Python/PyTorch CUDA (RTX 5050) without black-box wrappers to test whether LLMs decide before they write. Built a reusable multi-model benchmarking framework across two distinct architectures—Qwen 3.5 9B (32-layer hybrid SSM) and Gemma 4 E4B (42-layer hybrid attention + PLE)—showing that middle layers (~57-63% depth) outperform the final layer for classification, routing, and safety checks. Published lightweight decision heads on Hugging Face plus an interactive HTML layer explorer and non-technical slide deck.",
         "src": "https://raw.githubusercontent.com/christopherorea/qwen35-gguf-layer-flow/main/datos/capturas_post/1_L24_diagrama_y_curvas.png",
         "tech_stack": [
-          "PyTorch CUDA (cu128)",
+          "PyTorch CUDA",
           "GGUF / mmap",
+          "Linear Probing",
           "NumPy & SciPy",
-          "Linear Probing (Ridge / Softmax)",
-          "Hugging Face (safetensors)",
-          "Latent RAG"
+          "Hugging Face",
+          "Model Benchmarking"
         ],
         "links": [
           {
-            "type": "GitHub (Probes)",
+            "type": "GitHub (Benchmarks)",
             "url": "https://github.com/christopherorea/local-decision-probe"
           },
           {
@@ -726,11 +726,15 @@
             "url": "https://github.com/christopherorea/qwen35-gguf-layer-flow"
           },
           {
-            "type": "Hugging Face",
+            "type": "HF (Qwen 3.5)",
             "url": "https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20"
+          },
+          {
+            "type": "HF (Gemma 4)",
+            "url": "https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24"
           }
         ],
-        "business_impact": "Achieved 98.3% accuracy (Macro-F1 0.983, AUROC 0.999, ECE 0.030) on deepset/prompt-injections vs. 69.8% zero-shot JSON prompting on the same model, and 95.8% vs. 91.7% on routing—cutting compute by ~37.5% by stopping inference at Layer 20."
+        "business_impact": "On deepset/prompt-injections, Qwen 3.5 L20 reached 98.3% (vs. 69.8% JSON prompting, saving 37.5% compute) and Gemma 4 L24 reached 95.7% (vs. 80.2% at the final layer, saving 42.9% compute)."
       },
       {
         "id": "ontology-creator",
