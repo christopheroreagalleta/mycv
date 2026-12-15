@@ -706,7 +706,7 @@
         "title": "Inside Open LLMs: Stopping Early for Faster, Better Decisions",
         "year": 2026,
         "category": "Mechanistic Interpretability & Efficient AI",
-        "description": "Opened quantized GGUF models directly in Python/PyTorch CUDA (RTX 5050) without black-box wrappers to test whether LLMs decide before they write. Built a reusable multi-model benchmarking framework across two distinct architectures—Qwen 3.5 9B (32-layer hybrid SSM) and Gemma 4 E4B (42-layer hybrid attention + PLE)—showing that middle layers (~57-63% depth) outperform the final layer for classification, routing, and safety checks. Published lightweight decision heads on Hugging Face plus an interactive HTML layer explorer and non-technical slide deck.",
+        "description": "Opened quantized GGUF models directly in Python/PyTorch CUDA (RTX 5050) without black-box wrappers to test whether LLMs decide before they write. Built a reusable multi-architecture benchmark across 4 distinct model families × 6 tasks (24 full layer sweeps): Qwen 3.5 9B (hybrid SSM), Gemma 4 E4B (hybrid attention + PLE), Llama 3.1 8B (dense GQA), and DeepSeek V2 16B (MoE 64+2 + MLA). Showed that all 4 start tied near chance at Layer 0 (~48–49%), diverge by architecture (arch vs. ramp), and beat or tie the final layer in 20/24 sweeps (83.3%). Published 4 lightweight decision-head packs on Hugging Face plus an interactive HTML layer explorer and an 18-slide visual deck with offline QR codes.",
         "src": "https://raw.githubusercontent.com/christopherorea/qwen35-gguf-layer-flow/main/datos/capturas_post/1_L24_diagrama_y_curvas.png",
         "tech_stack": [
           "PyTorch CUDA",
@@ -722,7 +722,7 @@
             "url": "https://github.com/christopherorea/local-decision-probe"
           },
           {
-            "type": "GitHub (Layer Flow)",
+            "type": "GitHub (Visual Deck)",
             "url": "https://github.com/christopherorea/qwen35-gguf-layer-flow"
           },
           {
@@ -732,9 +732,17 @@
           {
             "type": "HF (Gemma 4)",
             "url": "https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24"
+          },
+          {
+            "type": "HF (Llama 3.1)",
+            "url": "https://huggingface.co/GalletaFeliz/llama31-8b-decision-heads"
+          },
+          {
+            "type": "HF (DeepSeek MoE)",
+            "url": "https://huggingface.co/GalletaFeliz/deepseek-v2-16b-moe-decision-heads"
           }
         ],
-        "business_impact": "On deepset/prompt-injections, Qwen 3.5 L20 reached 98.3% (vs. 69.8% JSON prompting, saving 37.5% compute) and Gemma 4 L24 reached 95.7% (vs. 80.2% at the final layer, saving 42.9% compute)."
+        "business_impact": "In 20/24 sweeps (83.3%), intermediate layers beat or tied the final layer. On deepset/prompt-injections: Qwen 3.5 L20 reached 98.3% (vs. 69.8% JSON prompting), Gemma 4 L24 reached 95.7% (final L42: 80.2%), Llama 3.1 L4 reached 94.8%, and DeepSeek V2 L12 reached 87.1%—saving 35–45% of layers on local GPUs."
       },
       {
         "id": "ontology-creator",
