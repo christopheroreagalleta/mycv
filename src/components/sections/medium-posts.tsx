@@ -81,7 +81,7 @@ const MediumPosts: React.FC<MediumPostsProps> = ({ posts }) => {
           <CarouselNext />
         </Carousel>
         <div className="text-center mt-8">
-          <a href="https://medium.com/@thcookieh" target="_blank" rel="noopener noreferrer">
+          <a href="https://medium.com/@christopheroreagalleta" target="_blank" rel="noopener noreferrer">
             <Button>View More on Medium</Button>
           </a>
         </div>

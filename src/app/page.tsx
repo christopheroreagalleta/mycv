@@ -20,7 +20,7 @@ import Parser from 'rss-parser';
 async function getMediumPosts() {
   const parser = new Parser();
   try {
-    const feed = await parser.parseURL('https://medium.com/feed/@thcookieh');
+    const feed = await parser.parseURL('https://medium.com/feed/@christopheroreagalleta');
     return feed.items.slice(0, 6).map((item) => {
       const content = item['content:encoded'] || item.content || '';
       const imgRegex = /<img[^>]+src="([^\">]+)"/;
