@@ -38,6 +38,7 @@ const iconMap: Record<string, LucideIcon> = {
   Award,
   BookOpen,
   Medium: BookOpen,
+  HuggingFace: BrainCircuit,
 };
 
 export function getIcon(name: string): LucideIcon | null {

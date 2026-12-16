@@ -26,7 +26,7 @@ Transitioned from **recipe-driven modeling heuristics** (mean target imputation,
 - ✅ Recovered **6.2x explained variance** in Enterprise Contact Center Sentiment ($R^2$: `4.83%` → **`29.80%`**) by eliminating target imputation and introducing entity-level aggregation + English Proficiency (`EPL SCORE`)
 - ✅ Lifted **continuous regression generalization** (`Wizeline` 20-feature benchmark) from `0.713` (single-split RF) to **`0.838`** (5-fold CV `HistGradientBoosting`) while exposing non-linear feature suppression
 - ✅ Replaced **accounting-identity leakage and random temporal splits** in 30 years of INEGI macroeconomic series (`1993–2023`) with chronological validation and base-2019 structural clustering
-- ✅ Established an **open-source, reproducible audit methodology** in Python/`uv` ([multivariate-data-auditing](https://github.com/christopherorea/multivariate-data-auditing))
+- ✅ Established an **open-source, reproducible audit methodology** in Python/`uv` ([multivariate-data-auditing](https://github.com/christopheroreagalleta/multivariate-data-auditing))
 
 ---
 
@@ -96,4 +96,4 @@ graph TD
 ## 💡 Key Takeaways
 
 - **Statistical governance prevents silent production failures:** Fixing target leakage and entity granularity recovered **6.2x** more operational signal than switching algorithms blindly.
-- **Public Reproducible Repository:** [multivariate-data-auditing](https://github.com/christopherorea/multivariate-data-auditing)
+- **Public Reproducible Repository:** [multivariate-data-auditing](https://github.com/christopheroreagalleta/multivariate-data-auditing)

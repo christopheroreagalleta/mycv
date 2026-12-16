@@ -16,6 +16,15 @@ export function Footer() {
       url: contact.github,
       icon: "Github",
     },
+    ...(contact.huggingface
+      ? [
+          {
+            name: "Hugging Face",
+            url: contact.huggingface,
+            icon: "HuggingFace",
+          },
+        ]
+      : []),
     {
       name: "Medium",
       url: contact.medium,

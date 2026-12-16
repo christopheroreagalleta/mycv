@@ -4,7 +4,7 @@ import { PORTFOLIO_DATA } from "@/lib/data";
 import "./globals.css";
 import Script from "next/script";
 
-const SITE_URL = "https://christopherorea.github.io/mycv";
+const SITE_URL = "https://christopheroreagalleta.github.io/mycv";
 const { profile, site } = PORTFOLIO_DATA;
 const SITE_TITLE = `${profile.name} — ${profile.title}`;
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: profile.tagline,
     url: SITE_URL,
-    siteName: `${profile.name} (${site.brandName})`,
+    siteName: site.brandName,
     locale: "en_US",
     type: "website",
   },
@@ -44,7 +44,7 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "Person",
     "name": profile.name,
-    "alternateName": ["Chris Galleta", "christopherorea", "GalletaFeliz", site.brandName],
+    "alternateName": ["Christopher Orea Galleta", "Chris Galleta", "christopheroreagalleta", "ChristopherOreaGalleta"],
     "url": SITE_URL,
     "sameAs": sameAs,
     "jobTitle": profile.title,

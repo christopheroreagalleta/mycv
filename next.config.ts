@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'christopherorea.github.io',
+        hostname: 'christopheroreagalleta.github.io',
         port: '',
         pathname: '/**',
       },

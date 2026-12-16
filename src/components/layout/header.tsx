@@ -20,6 +20,15 @@ export function Header() {
       url: profile.contact.github,
       icon: "Github",
     },
+    ...(profile.contact.huggingface
+      ? [
+          {
+            name: "Hugging Face",
+            url: profile.contact.huggingface,
+            icon: "HuggingFace",
+          },
+        ]
+      : []),
     {
       name: "Medium",
       url: profile.contact.medium,

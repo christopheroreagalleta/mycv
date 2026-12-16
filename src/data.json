@@ -12,10 +12,10 @@
     "location": "Merida, Yucatan, Mexico",
     "availability": "Consulting & Enterprise Engagements",
     "contact": {
-      "linkedin": "https://www.linkedin.com/in/chrisgalleta",
-      "github": "https://github.com/christopherorea",
+      "linkedin": "https://www.linkedin.com/in/christopheroreagalleta/",
+      "github": "https://github.com/christopheroreagalleta",
       "medium": "https://medium.com/@thcookieh",
-      "huggingface": "https://huggingface.co/GalletaFeliz",
+      "huggingface": "https://huggingface.co/ChristopherOreaGalleta",
       "resume_url": "https://drive.google.com/file/d/1kPEabtYGZ4nx6ibjoBZMBm0enSb_8HWz/view"
     },
     "languages": [
@@ -26,7 +26,7 @@
     ]
   },
   "site": {
-    "brandName": "@THCOOKIEH"
+    "brandName": "Christopher Orea Galleta"
   },
   "sections": [
     {
@@ -576,7 +576,7 @@
       "company": "EY",
       "role": "Senior Databricks AI & Data Engineer / Consultant",
       "period": "July 2025 - June 2026",
-      "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/Ontology.png",
+      "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/Ontology.png",
       "description": "Working across enterprise AI and knowledge-system initiatives focused on ontology engineering, knowledge graphs, agentic retrieval, and scalable solution design in Fortune 500 environments. My role spans technical architecture, delivery stabilization, reusable accelerators, and capability-building for long-term enterprise adoption.",
       "achievements": [
         "Designed and stabilized ontology and knowledge graph solutions, improving semantic consistency, scalability, reuse, and maintainability.",
@@ -622,7 +622,7 @@
       "role": "Backend Developer / AI Architect",
       "period": "October 2023 - April 2024",
       "description": "I led and presented a strategic AI initiative to the organization's Global AI Director, successfully outcompeting proposals from international units in India, Russia, and the USA. As the sole representative from Mexico, I assumed full ownership of the technical and strategic architecture for a Retrieval-Augmented Generation (RAG) system.",
-      "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/lseg.png",
+      "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/lseg.png",
       "achievements": [
         "Pitched and secured approval for a mission-critical RAG architecture against global internal competition (India, Russia, USA), presenting directly to the AI Director.",
         "Eliminated code duplication and accelerated developer onboarding via semantic search, improving team efficiency.",
@@ -708,7 +708,7 @@
         "year": 2026,
         "category": "Mechanistic Interpretability & Efficient AI",
         "description": "Opened 4 local open-weight LLMs (Qwen 3.5, Gemma 4, Llama 3.1, DeepSeek V2 MoE) layer by layer on a single RTX 5050 to prove they decide before they write. Built a reusable benchmark suite, published 4 lightweight model packs on Hugging Face, and shipped an 18-slide visual explainer on GitHub Pages.",
-        "src": "https://raw.githubusercontent.com/christopherorea/qwen35-gguf-layer-flow/main/datos/capturas_post/1_L24_diagrama_y_curvas.png",
+        "src": "https://raw.githubusercontent.com/christopheroreagalleta/qwen35-gguf-layer-flow/main/datos/capturas_post/1_L24_diagrama_y_curvas.png",
         "tech_stack": [
           "PyTorch CUDA",
           "GGUF / mmap",
@@ -724,27 +724,27 @@
           },
           {
             "type": "GitHub (Benchmarks)",
-            "url": "https://github.com/christopherorea/local-decision-probe"
+            "url": "https://github.com/christopheroreagalleta/local-decision-probe"
           },
           {
             "type": "GitHub (Visual Deck)",
-            "url": "https://github.com/christopherorea/qwen35-gguf-layer-flow"
+            "url": "https://github.com/christopheroreagalleta/qwen35-gguf-layer-flow"
           },
           {
             "type": "HF (Qwen 3.5)",
-            "url": "https://huggingface.co/GalletaFeliz/qwen35-9b-decision-heads-l20"
+            "url": "https://huggingface.co/ChristopherOreaGalleta/qwen35-9b-decision-heads-l20"
           },
           {
             "type": "HF (Gemma 4)",
-            "url": "https://huggingface.co/GalletaFeliz/gemma4-e4b-decision-heads-l24"
+            "url": "https://huggingface.co/ChristopherOreaGalleta/gemma4-e4b-decision-heads-l24"
           },
           {
             "type": "HF (Llama 3.1)",
-            "url": "https://huggingface.co/GalletaFeliz/llama31-8b-decision-heads"
+            "url": "https://huggingface.co/ChristopherOreaGalleta/llama31-8b-decision-heads"
           },
           {
             "type": "HF (DeepSeek MoE)",
-            "url": "https://huggingface.co/GalletaFeliz/deepseek-v2-16b-moe-decision-heads"
+            "url": "https://huggingface.co/ChristopherOreaGalleta/deepseek-v2-16b-moe-decision-heads"
           }
         ],
         "business_impact": "In 20/24 tests (83.3%), stopping early beat or tied the final layer. On public safety & routing benchmarks (supervised local probes, <1 GB VRAM): 98.3% on prompt-injections, 0.990 AUROC on XSTest (-50% layers), and 0.957 AUROC on CLINC150-OOD (-75% layers)."
@@ -755,7 +755,7 @@
         "year": 2026,
         "category": "Enterprise AI Solutions",
         "description": "Built a full-stack Epistemic Digital Twin platform that transforms unstructured or scanned PDFs and daily Markdown notes into interactive force-directed ontologies. Features token-gated dual HTTP Streamable MCP servers (Action + Latent), no-code webhooks with automatic graph alert propagation, multi-tenant Firestore/GCS registries, and an explainable AI chat with live Mermaid diagrams, tool-call traces, 50/50 split-screen source PDF/Markdown viewer, and per-turn token/cost telemetry.",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/Ontology.png",
+        "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/Ontology.png",
         "tech_stack": [
           "MCP (HTTP Streamable)",
           "Neo4j",
@@ -789,7 +789,7 @@
         "links": [
           {
             "type": "GitHub",
-            "url": "https://github.com/christopherorea/multivariate-data-auditing"
+            "url": "https://github.com/christopheroreagalleta/multivariate-data-auditing"
           }
         ],
         "business_impact": "Recovered 6.2x explained variance in contact-center sentiment (R² 4.83% to 29.80%) and boosted 5-fold CV generalization by +12.5 pts."
@@ -800,7 +800,7 @@
         "year": 2026,
         "category": "Enterprise AI Solutions",
         "description": "Built a Neo4j knowledge graph to structure videos, reports, and research on the Iran-Israel conflict, revealing relationships across disparate sources.",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/Ontology%20and%20Knowledge%20Graph%20Builder.jpg",
+        "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/Ontology%20and%20Knowledge%20Graph%20Builder.jpg",
         "tech_stack": [
           "Neo4j",
           "NLP",
@@ -832,7 +832,7 @@
         "links": [
           {
             "type": "GitHub",
-            "url": "https://github.com/christopherorea/wrapper_learning"
+            "url": "https://github.com/christopheroreagalleta/wrapper_learning"
           }
         ],
         "business_impact": "Enables persistent, air-gapped memory, reusable agent skills, and live source inspection across AI coding assistants without vendor lock-in or data leakage."
@@ -843,7 +843,7 @@
         "year": 2025,
         "category": "Open Source Engineering",
         "description": "Created a privacy-focused, open-source MCP client that lets custom AI agents run on any device and connect easily to models like Gemini.",
-        "src": "https://raw.githubusercontent.com/christopherorea/Latam-IA-MCP-client/refs/heads/main/icons/icon-128.png",
+        "src": "https://raw.githubusercontent.com/christopheroreagalleta/Latam-IA-MCP-client/refs/heads/main/icons/icon-128.png",
         "tech_stack": [
           "TypeScript",
           "MCP",
@@ -852,11 +852,11 @@
         "links": [
           {
             "type": "Live Demo",
-            "url": "https://christopherorea.github.io/Latam-IA-MCP-client/"
+            "url": "https://christopheroreagalleta.github.io/Latam-IA-MCP-client/"
           },
           {
             "type": "Documentation",
-            "url": "https://github.com/christopherorea/Latam-IA-MCP-client"
+            "url": "https://github.com/christopheroreagalleta/Latam-IA-MCP-client"
           }
         ]
       },
@@ -866,7 +866,7 @@
         "year": 2026,
         "category": "Fintech / Agentic Utilities",
         "description": "Designed a privacy-first agentic investment platform that optimizes portfolios using advanced mathematical models while keeping user data under direct control.",
-        "src": "https://christopherorea.github.io/lau-join-now/Lau.jpeg",
+        "src": "https://christopheroreagalleta.github.io/lau-join-now/Lau.jpeg",
         "tech_stack": [
           "Agentic AI",
           "Automated Trading",
@@ -878,7 +878,7 @@
         "links": [
           {
             "type": "Website",
-            "url": "https://christopherorea.github.io/lau-join-now"
+            "url": "https://christopheroreagalleta.github.io/lau-join-now"
           }
         ]
       },
@@ -947,7 +947,7 @@
         "category": "High-Pressure R&D",
         "description": "Built and deployed a Neo4j Knowledge Graph in 24 hours to audit sensor data in real time against NASA safety standards.",
         "business_impact": "Enabled real-time auditing of sensors against NASA safety standards, with direct impact on critical decision-making.",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/galactic.jpg",
+        "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/galactic.jpg",
         "tech_stack": [
           "Knowledge Graph",
           "Neo4j",
@@ -960,7 +960,7 @@
         "category": "Enterprise Automation",
         "description": "Built a media automation platform combining news categorization, generative video, a web app, and a WhatsApp newsletter bot.",
         "business_impact": "Automated critical processes, delivering $1M MXN in ROI through operational resource optimization.",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/aitana.png",
+        "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/aitana.png",
         "tech_stack": [
           "Generative Video",
           "WhatsApp API",
@@ -1075,7 +1075,7 @@
         "title": "EMFUTECH 2022: Emerging Tech Immersion",
         "year": 2022,
         "category": "R&D Training",
-        "src": "https://raw.githubusercontent.com/christopherorea/mycv/refs/heads/master/public/playground_assets/chris-1000h.jpg",
+        "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/chris-1000h.jpg",
         "description": "Selected among Mexico's top 18 participants for a 3-month R&D immersion in Japan focused on Robotics, AR/VR, and AI.",
         "tech_stack": [
           "Robotics",
@@ -1108,11 +1108,11 @@
         "links": [
           {
             "type": "Live App",
-            "url": "https://christopherorea.github.io/gamedeck-app/"
+            "url": "https://christopheroreagalleta.github.io/gamedeck-app/"
           },
           {
             "type": "GitHub",
-            "url": "https://github.com/christopherorea/gamedeck-app"
+            "url": "https://github.com/christopheroreagalleta/gamedeck-app"
           }
         ],
         "business_impact": "Analyzed 14 years of Xbox data to show players finish games they pay for nearly 3x more often (80.4% vs. 29.6%) and stick with familiar franchises."
@@ -1133,11 +1133,11 @@
         "links": [
           {
             "type": "Live App",
-            "url": "https://christopherorea.github.io/Algebra-lineal-abaco/"
+            "url": "https://christopheroreagalleta.github.io/Algebra-lineal-abaco/"
           },
           {
             "type": "GitHub",
-            "url": "https://github.com/christopherorea/Algebra-lineal-abaco"
+            "url": "https://github.com/christopheroreagalleta/Algebra-lineal-abaco"
           }
         ]
       },
@@ -1363,7 +1363,7 @@
       "issuer": "IMJUVE",
       "year": 2020,
       "details": "Awarded for outstanding contributions to technological advancement and social impact in Mexico.",
-      "link": "https://www.linkedin.com/in/chrisgalleta/overlay/Position/1569961021/treasury/?profileId=ACoAABo-H2gBeVg4gJkEKHgo8r2KePZ86lyHiBM&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_position_details%3BEurOA6wPRmyJZ1mFBtBX3Q%3D%3D"
+      "link": "https://www.linkedin.com/in/christopheroreagalleta/overlay/Position/1569961021/treasury/?profileId=ACoAABo-H2gBeVg4gJkEKHgo8r2KePZ86lyHiBM&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_position_details%3BEurOA6wPRmyJZ1mFBtBX3Q%3D%3D"
     }
   ],
   "beyond_the_code": {

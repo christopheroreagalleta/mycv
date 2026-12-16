@@ -10,7 +10,7 @@ export const PORTFOLIO_DATA: PortfolioData = portfolioData;
 
 // Site configuration
 export const siteConfig = {
-  brandName: "@THCOOKIEH",
+  brandName: "Christopher Orea Galleta",
   sections: [
     { id: "case-studies", label: "Case Studies" },
     { id: "projects", label: "Projects" },

@@ -131,17 +131,17 @@ I specialize in architecting **semantic infrastructure** that eliminates halluci
 - 📊 **6.2x signal recovery** in Enterprise Contact Center Sentiment ($R^2$: `4.83%` → **`29.80%`**) via entity-level aggregation (`agent_id`) and English proficiency integration.
 - 🚀 **+12.5 pts generalization lift** on continuous regression benchmarks (`0.713` → **`0.838`** 5-fold CV `HistGradientBoosting`).
 - 🧪 **Macroeconomic & Anti-Bias Rigor:** Replaced accounting identities and random splits in 30 years of INEGI series (`1993–2023`) with chronological validation and paired refutation tests.
-- 🧱 **Open-Source Governance Framework:** Standardized 5-phase methodology and reproducible `uv` pipelines in [multivariate-data-auditing](https://github.com/christopherorea/multivariate-data-auditing).
+- 🧱 **Open-Source Governance Framework:** Standardized 5-phase methodology and reproducible `uv` pipelines in [multivariate-data-auditing](https://github.com/christopheroreagalleta/multivariate-data-auditing).
 
 ---
 
 ## 🌐 Live Apps & Open-Source Highlights
 
-- **Interactive CV & Case Studies:** [christopherorea.github.io/mycv](https://christopherorea.github.io/mycv/)
-- **Multivariate Data Auditing & Methodology:** [github.com/christopherorea/multivariate-data-auditing](https://github.com/christopherorea/multivariate-data-auditing)
-- **GameDeck Hub (NFC Phygital Backlog Manager):** [christopherorea.github.io/gamedeck-app](https://christopherorea.github.io/gamedeck-app/)
-- **Latam-IA Universal MCP Client:** [christopherorea.github.io/Latam-IA-MCP-client](https://christopherorea.github.io/Latam-IA-MCP-client/)
-- **Suanpan 2/5 Analog Linear Algebra Simulator:** [christopherorea.github.io/Algebra-lineal-abaco](https://christopherorea.github.io/Algebra-lineal-abaco/)
+- **Interactive CV & Case Studies:** [christopheroreagalleta.github.io/mycv](https://christopheroreagalleta.github.io/mycv/)
+- **Multivariate Data Auditing & Methodology:** [github.com/christopheroreagalleta/multivariate-data-auditing](https://github.com/christopheroreagalleta/multivariate-data-auditing)
+- **GameDeck Hub (NFC Phygital Backlog Manager):** [christopheroreagalleta.github.io/gamedeck-app](https://christopheroreagalleta.github.io/gamedeck-app/)
+- **Latam-IA Universal MCP Client:** [christopheroreagalleta.github.io/Latam-IA-MCP-client](https://christopheroreagalleta.github.io/Latam-IA-MCP-client/)
+- **Suanpan 2/5 Analog Linear Algebra Simulator:** [christopheroreagalleta.github.io/Algebra-lineal-abaco](https://christopheroreagalleta.github.io/Algebra-lineal-abaco/)
 
 ---
 
