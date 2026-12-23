@@ -1183,6 +1183,28 @@
     if (btnLang) btnLang.textContent = isEs ? "🌐 ES" : "🌐 EN";
     var sb = document.getElementById("search-box");
     if (sb) sb.placeholder = isEs ? "🔍 Buscar por título o contenido..." : "🔍 Search by title or content...";
+    var btnIdx = document.getElementById("btn-toggle-sidebar");
+    if (btnIdx) btnIdx.textContent = isEs ? "☰ Índice" : "☰ Index";
+    var btnDec = document.getElementById("btn-decisiones");
+    if (btnDec) btnDec.textContent = isEs ? "🧭 Decisiones" : "🧭 Decisions";
+    var btnByt = document.getElementById("btn-byt-chat");
+    if (btnByt) btnByt.textContent = isEs ? "🤖 Preguntar IA" : "🤖 Ask AI";
+    var btnTools = document.getElementById("btn-tools-menu");
+    if (btnTools) btnTools.textContent = isEs ? "⚙️ Herramientas ▾" : "⚙️ Tools ▾";
+    var bf = document.getElementById("btn-focus");
+    if (bf) bf.textContent = isEs ? "🎯 Modo Foco (F)" : "🎯 Focus Mode (F)";
+    var br = document.getElementById("btn-ruler");
+    if (br) br.textContent = isEs ? "📏 Regla de Lectura" : "📏 Reading Ruler";
+    var bt = document.getElementById("btn-theme");
+    if (bt) bt.textContent = isEs ? "🎨 Tema" : "🎨 Theme";
+    var btf = document.getElementById("btn-toggle-footer");
+    if (btf) btf.textContent = isEs ? "✕ Barra Audio" : "✕ Audio Bar";
+    var btr = document.getElementById("btn-tour");
+    if (btr) btr.textContent = isEs ? "❓ Info y Tour" : "❓ Info & Tour";
+    var h1 = document.querySelector("header h1");
+    if (h1) h1.innerHTML = isEs
+      ? "School of Thought <span>· filosofía y casos</span>"
+      : "School of Thought <span>· philosophy &amp; case studies</span>";
     if (btnPlay && synth) btnPlay.textContent = isEs ? "▶️ Leer en voz alta" : "▶️ Read aloud";
     if (btnPause) btnPause.textContent = isEs ? "⏸️ Pausar" : "⏸️ Pause";
     if (btnStop) btnStop.textContent = isEs ? "⏹️ Detener" : "⏹️ Stop";
@@ -1190,6 +1212,8 @@
     if (rl && rl.firstChild) rl.firstChild.nodeValue = isEs ? "Velocidad:\n      " : "Speed:\n      ";
     var ss = document.getElementById("scratch-summary");
     if (ss) ss.textContent = isEs ? "📝 Notas de estudio (se guardan en este navegador)" : "📝 Study notes (saved locally in your browser)";
+    var sc = document.getElementById("scratch");
+    if (sc) sc.placeholder = isEs ? "Escribe preguntas o aprendizajes mientras lees..." : "Write questions or takeaways while reading...";
     var ct = document.getElementById("cta-title");
     if (ct) ct.textContent = isEs ? "¿Te gusta lo que ves?" : "Like what you see?";
     var cd = document.getElementById("cta-desc");
