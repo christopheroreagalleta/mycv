@@ -9,6 +9,11 @@
       "id": "cases",
       "titulo": "Case Studies",
       "color": "#34d399"
+    },
+    {
+      "id": "methodology",
+      "titulo": "Reader & Agent Skills",
+      "color": "#a78bfa"
     }
   ],
   "decisiones": "cases",
