@@ -2,7 +2,7 @@
   "tasks": [
     {
       "file": "01_deterministic-ontology-engine.md",
-      "title": "Deterministic Ontology Engine & Medallion Pipeline",
+      "title": "Case Study 5: Deterministic Ontology Engine & Medallion Pipeline",
       "total": 2,
       "resolved": 0,
       "open": 2,
@@ -12,7 +12,7 @@
           "shadow-graph-quarantine"
         ],
         "title": "**Decision / Study Question:** Should malformed entities block the Medallion pipeline or route to a quarantine subgraph for async human review?",
-        "line": 23
+        "line": 255
       },
       "tree": [
         {
@@ -24,7 +24,7 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 23,
+          "line": 255,
           "inconsistent": false,
           "derived": false,
           "children": []
@@ -38,19 +38,19 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 27,
+          "line": 259,
           "inconsistent": false,
           "derived": false,
           "children": []
         }
       ],
       "errors": [
-        "linea 19: <resuelto> fuera de un tema"
+        "linea 251: <resuelto> fuera de un tema"
       ]
     },
     {
       "file": "02_automated-ai-risk-auditing.md",
-      "title": "Automated AI Risk Auditing & Compliance Gateway",
+      "title": "Case Study 4: Automated AI Risk Auditing & Compliance Gateway — From High-Dimensional Interception to Neuro-Symbolic Governance",
       "total": 2,
       "resolved": 0,
       "open": 2,
@@ -60,7 +60,7 @@
           "latency-vs-depth"
         ],
         "title": "**Decision / Study Question:** Should pre-execution embedding interception run synchronously on every prompt (<15ms budget) or sample non-critical routes?",
-        "line": 23
+        "line": 178
       },
       "tree": [
         {
@@ -72,7 +72,7 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 23,
+          "line": 178,
           "inconsistent": false,
           "derived": false,
           "children": []
@@ -86,19 +86,19 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 27,
+          "line": 182,
           "inconsistent": false,
           "derived": false,
           "children": []
         }
       ],
       "errors": [
-        "linea 19: <resuelto> fuera de un tema"
+        "linea 174: <resuelto> fuera de un tema"
       ]
     },
     {
       "file": "03_epc-knowledge-graph.md",
-      "title": "Enterprise Knowledge Graph Platform",
+      "title": "Case Study 1: Enterprise Knowledge Graph Platform for Complex Engineering (EPC) Data",
       "total": 2,
       "resolved": 0,
       "open": 2,
@@ -108,7 +108,7 @@
           "multi-store-sync"
         ],
         "title": "**Decision / Study Question:** When engineering specs update in Neo4j, should downstream RDF/OWL2 exports regenerate incrementally or via versioned snapshots?",
-        "line": 23
+        "line": 378
       },
       "tree": [
         {
@@ -120,7 +120,7 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 23,
+          "line": 378,
           "inconsistent": false,
           "derived": false,
           "children": []
@@ -134,19 +134,19 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 27,
+          "line": 382,
           "inconsistent": false,
           "derived": false,
           "children": []
         }
       ],
       "errors": [
-        "linea 19: <resuelto> fuera de un tema"
+        "linea 374: <resuelto> fuera de un tema"
       ]
     },
     {
       "file": "04_autonomous-ontology.md",
-      "title": "Autonomous Ontology Framework",
+      "title": "Case Study 2: Reusable Autonomous Ontology Creation Framework",
       "total": 1,
       "resolved": 0,
       "open": 1,
@@ -156,7 +156,7 @@
           "cardinality-conflict"
         ],
         "title": "**Decision / Study Question:** How should autonomous constraint discovery resolve conflicting 1:N vs N:M signals across two legacy source tables?",
-        "line": 23
+        "line": 326
       },
       "tree": [
         {
@@ -168,19 +168,19 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 23,
+          "line": 326,
           "inconsistent": false,
           "derived": false,
           "children": []
         }
       ],
       "errors": [
-        "linea 19: <resuelto> fuera de un tema"
+        "linea 322: <resuelto> fuera de un tema"
       ]
     },
     {
       "file": "05_enterprise-ai-capability.md",
-      "title": "Enterprise AI Capability Scaling & Inclusive Academy Design",
+      "title": "Case Study 3: Enterprise AI Capability Scaling & Inclusive Academy Design",
       "total": 1,
       "resolved": 0,
       "open": 1,
@@ -190,7 +190,7 @@
           "academy-track-split"
         ],
         "title": "**Decision / Study Question:** How should the 6-week onboarding curriculum adapt pacing between neurodivergent technical leads and non-technical product owners?",
-        "line": 23
+        "line": 309
       },
       "tree": [
         {
@@ -202,19 +202,19 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 23,
+          "line": 309,
           "inconsistent": false,
           "derived": false,
           "children": []
         }
       ],
       "errors": [
-        "linea 19: <resuelto> fuera de un tema"
+        "linea 305: <resuelto> fuera de un tema"
       ]
     },
     {
       "file": "06_retrospective-data-auditing.md",
-      "title": "Statistical Governance & Production Data Auditing",
+      "title": "Case Study 6: Statistical Governance & Production Data Auditing",
       "total": 1,
       "resolved": 0,
       "open": 1,
@@ -224,7 +224,7 @@
           "refutation-control-gate"
         ],
         "title": "**Decision / Study Question:** Should paired multiplatform refutation tests be mandatory CI gates before any executive metric is published?",
-        "line": 23
+        "line": 109
       },
       "tree": [
         {
@@ -236,14 +236,14 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 23,
+          "line": 109,
           "inconsistent": false,
           "derived": false,
           "children": []
         }
       ],
       "errors": [
-        "linea 19: <resuelto> fuera de un tema"
+        "linea 105: <resuelto> fuera de un tema"
       ]
     }
   ],
