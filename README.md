@@ -138,8 +138,9 @@ I specialize in architecting **semantic infrastructure** that eliminates halluci
 ## 🌐 Live Apps & Open-Source Highlights
 
 - **Interactive CV & Case Studies:** [christopheroreagalleta.github.io/mycv](https://christopheroreagalleta.github.io/mycv/)
+- **LAU Quant Engine (Markowitz MCP):** [lau-quant-engine.com](https://lau-quant-engine.com/)
 - **Multivariate Data Auditing & Methodology:** [github.com/christopheroreagalleta/multivariate-data-auditing](https://github.com/christopheroreagalleta/multivariate-data-auditing)
-- **GameDeck Hub (NFC Phygital Backlog Manager):** [christopheroreagalleta.github.io/gamedeck-app](https://christopheroreagalleta.github.io/gamedeck-app/)
+- **GameDeck Hub (NFC Phygital Backlog Manager):** [mygamedeck.com](https://mygamedeck.com/)
 - **Latam-IA Universal MCP Client:** [christopheroreagalleta.github.io/Latam-IA-MCP-client](https://christopheroreagalleta.github.io/Latam-IA-MCP-client/)
 - **Suanpan 2/5 Analog Linear Algebra Simulator:** [christopheroreagalleta.github.io/Algebra-lineal-abaco](https://christopheroreagalleta.github.io/Algebra-lineal-abaco/)
 

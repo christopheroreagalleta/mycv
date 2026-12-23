@@ -878,7 +878,11 @@
         "links": [
           {
             "type": "Website",
-            "url": "https://christopheroreagalleta.github.io/lau-join-now"
+            "url": "https://lau-quant-engine.com"
+          },
+          {
+            "type": "GitHub",
+            "url": "https://github.com/christopheroreagalleta/Finance_MCP"
           }
         ]
       },
@@ -1108,7 +1112,7 @@
         "links": [
           {
             "type": "Live App",
-            "url": "https://christopheroreagalleta.github.io/gamedeck-app/"
+            "url": "https://mygamedeck.com/"
           },
           {
             "type": "GitHub",
