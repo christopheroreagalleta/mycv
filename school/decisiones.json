@@ -3,8 +3,8 @@
     {
       "file": "01_Start_Here.md",
       "title": "Start Here — School of Thought (Live Reader Demo)",
-      "total": 1,
-      "resolved": 0,
+      "total": 2,
+      "resolved": 1,
       "open": 1,
       "next": {
         "name": "example-open-question",
@@ -12,9 +12,23 @@
           "example-open-question"
         ],
         "title": "**Example Open Question:** In your own architecture, which workflow relies on prompt engineering today that should instead be locked behind a deterministic rule or test suite?",
-        "line": 28
+        "line": 31
       },
       "tree": [
+        {
+          "name": "schema-vs-prompt",
+          "title": "**Example Resolved Decision:** Separate deterministic schema validation (Knowledge Graph / TDD) from probabilistic LLM execution so agents operate inside bounded contracts.",
+          "text": [
+            "**Example Resolved Decision:** Separate deterministic schema validation (Knowledge Graph / TDD) from probabilistic LLM execution so agents operate inside bounded contracts."
+          ],
+          "status": "resuelto",
+          "resolved": true,
+          "resolution": "Resolved: enforce deterministic graph & test contracts before delegating reasoning to agents.",
+          "line": 24,
+          "inconsistent": false,
+          "derived": false,
+          "children": []
+        },
         {
           "name": "example-open-question",
           "title": "**Example Open Question:** In your own architecture, which workflow relies on prompt engineering today that should instead be locked behind a deterministic rule or test suite?",
@@ -24,15 +38,13 @@
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 28,
+          "line": 31,
           "inconsistent": false,
           "derived": false,
           "children": []
         }
       ],
-      "errors": [
-        "linea 24: <resuelto> fuera de un tema"
-      ]
+      "errors": []
     }
   ],
   "totals": {
