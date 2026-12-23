@@ -104,7 +104,7 @@ def build_book_preview() -> str:
 
 > *What happens when humanity is no longer the only source of complex agency on the planet — and how to build systems that act without taking away our freedom to decide.*
 
-**Interactive Landing & Bilingual Excerpt:** [christopheroreagalleta.is-a.dev/book](/book/)
+**Interactive Landing & Bilingual Excerpt:** [christopheroreagalleta.is-a.dev/book](/book)
 
 ---
 
