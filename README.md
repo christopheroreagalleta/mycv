@@ -1,5 +1,9 @@
 # AI Architect | Semantic Systems & Enterprise Knowledge Graphs
 
+🌐 **Live Interactive Portfolio:** [https://christopheroreagalleta.is-a.dev](https://christopheroreagalleta.is-a.dev)
+- Focused views: [`/focus/ontology`](https://christopheroreagalleta.is-a.dev/focus/ontology) · [`/focus/agents`](https://christopheroreagalleta.is-a.dev/focus/agents) · [`/focus/data`](https://christopheroreagalleta.is-a.dev/focus/data) · [`/focus/quant`](https://christopheroreagalleta.is-a.dev/focus/quant) · [`/focus/consulting`](https://christopheroreagalleta.is-a.dev/focus/consulting) · [`/focus/all`](https://christopheroreagalleta.is-a.dev/focus/all)
+- Privacy & Analytics Notice: [`/privacy`](https://christopheroreagalleta.is-a.dev/privacy)
+
 ---
 
 ## 🎯 Professional Positioning
