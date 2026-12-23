@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Christopher Orea — Philosophy &amp; School of Thought</title>
@@ -348,6 +348,8 @@
   .byt-foot textarea { flex: 1; resize: none; min-height: 38px; max-height: 110px; }
   .byt-foot button, #byt-close, #byt-mcp-toggle { background: var(--accent); color: #fff; border: none; border-radius: 7px; padding: 7px 11px; cursor: pointer; font-size: 12px; font-weight: 600; }
   #byt-close, #byt-mcp-toggle { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 4px 8px; font-weight: 500; }
+  .sidebar-cta { margin: 12px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--accent-soft); font-size: 12px; line-height: 1.45; }
+  .sidebar-cta a { display: inline-block; margin-top: 6px; padding: 5px 10px; border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; font-size: 11.5px; }
 </style>
 </head>
 <body>
@@ -365,6 +367,8 @@
     <button class="reloadbtn" id="btn-ruler" title="Regla de lectura" aria-pressed="false">📏</button>
     <button class="reloadbtn" id="btn-focus" title="Modo foco (tecla F)" aria-pressed="false">🎯</button>
     <button class="reloadbtn" id="btn-breaks" aria-expanded="false" title="Recordatorio de descansos">☕ --:--</button>
+    <button class="reloadbtn" id="btn-lang" title="Switch language (EN / ES)">🌐 EN</button>
+    <a class="reloadbtn" id="btn-download-app" href="https://github.com/christopheroreagalleta/wrapper_learning" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" title="Like what you see? Download Comfort Reader & MCP Server">⬇ Get Reader &amp; MCP</a>
     <button class="reloadbtn" id="btn-byt-chat" title="Ask AI using Bring Your Own Token (BYT) and MCP tools">🤖 Ask AI (BYT)</button>
   </header>
 
@@ -421,12 +425,17 @@
 
   <aside id="sidebar">
     <div style="padding:6px 12px;">
-      <input type="search" id="search-box" placeholder="🔍 Buscar por nombre o contenido..."
+      <input type="search" id="search-box" placeholder="🔍 Search by title or content..."
         style="width:100%; padding:7px 9px; border:1px solid var(--border); border-radius:7px;
         background:var(--bg); color:var(--text); font-size:13px;">
     </div>
-    <!-- un titulo y una lista por coleccion; los arma buildGroups con lo que manda /api/config -->
+    <!-- un titulo y una lista por coleccion; los arma buildGroups con lo que manda ./config.json -->
     <div id="groups"></div>
+    <div class="sidebar-cta" id="sidebar-cta">
+      <strong id="cta-title">Like what you see?</strong>
+      <div id="cta-desc">Run this Comfort Reader + MCP Memory Server locally with Docker or Python.</div>
+      <a href="https://github.com/christopheroreagalleta/wrapper_learning" target="_blank" rel="noopener noreferrer" id="cta-link">Download Reader &amp; MCP ↗</a>
+    </div>
   </aside>
 
   <main>
@@ -446,21 +455,21 @@
   </main>
 
   <footer>
-    <button id="btn-play" disabled>▶️ Leer en voz alta</button>
-    <button id="btn-pause" disabled>⏸️ Pausar</button>
-    <button id="btn-stop" disabled>⏹️ Detener</button>
+    <button id="btn-play" disabled>▶️ Read aloud</button>
+    <button id="btn-pause" disabled>⏸️ Pause</button>
+    <button id="btn-stop" disabled>⏹️ Stop</button>
     <span id="voice-label" style="font-size:12.5px;color:var(--muted);"></span>
-    <label style="font-size:12.5px;color:var(--muted);">Velocidad:
-      <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="1.5">
+    <label id="rate-label" style="font-size:12.5px;color:var(--muted);">Speed:
+      <input type="range" id="rate" min="0.6" max="1.6" step="0.1" value="1.2">
     </label>
     <span id="current-file"></span>
-    <button id="btn-width" class="reloadbtn" style="margin-left:auto;" title="Ancho de lectura">↔</button>
+    <button id="btn-width" class="reloadbtn" style="margin-left:auto;" title="Reading width">↔</button>
   </footer>
 
   <div id="scratch-wrap">
     <details>
-      <summary>📝 Notas para la próxima conversación con Claude (se guardan en este navegador, no se envían a ningún lado)</summary>
-      <textarea id="scratch" placeholder="Lo que quiero comentarle a Claude después de escuchar esto..."></textarea>
+      <summary id="scratch-summary">📝 Study notes (saved locally in your browser)</summary>
+      <textarea id="scratch" placeholder="Write questions or takeaways while reading..."></textarea>
     </details>
   </div>
 </div>
@@ -1119,18 +1128,56 @@
     btnPlay.disabled = !on || !synth;
   }
 
-  // Prioriza es-AR / es-UY, y dentro de esas, nombres con pistas de voz femenina.
-  // No hay forma de consultar el género real desde la API -- solo el lang y el
-  // nombre que exponga el motor de voces de este equipo/navegador.
+  var READER_LANG_KEY = "school-reader-lang";
+  var currentLang = "en";
+  try {
+    var savedLang = localStorage.getItem(READER_LANG_KEY);
+    if (savedLang === "es" || savedLang === "en") currentLang = savedLang;
+  } catch (e) {}
+
+  function applyReaderLanguage(lang) {
+    currentLang = lang === "es" ? "es" : "en";
+    document.documentElement.lang = currentLang;
+    try { localStorage.setItem(READER_LANG_KEY, currentLang); } catch (e) {}
+    var isEs = currentLang === "es";
+    var btnLang = document.getElementById("btn-lang");
+    if (btnLang) btnLang.textContent = isEs ? "🌐 ES" : "🌐 EN";
+    var sb = document.getElementById("search-box");
+    if (sb) sb.placeholder = isEs ? "🔍 Buscar por título o contenido..." : "🔍 Search by title or content...";
+    if (btnPlay && synth) btnPlay.textContent = isEs ? "▶️ Leer en voz alta" : "▶️ Read aloud";
+    if (btnPause) btnPause.textContent = isEs ? "⏸️ Pausar" : "⏸️ Pause";
+    if (btnStop) btnStop.textContent = isEs ? "⏹️ Detener" : "⏹️ Stop";
+    var rl = document.getElementById("rate-label");
+    if (rl && rl.firstChild) rl.firstChild.nodeValue = isEs ? "Velocidad:\n      " : "Speed:\n      ";
+    var ss = document.getElementById("scratch-summary");
+    if (ss) ss.textContent = isEs ? "📝 Notas de estudio (se guardan en este navegador)" : "📝 Study notes (saved locally in your browser)";
+    var ct = document.getElementById("cta-title");
+    if (ct) ct.textContent = isEs ? "¿Te gusta lo que ves?" : "Like what you see?";
+    var cd = document.getElementById("cta-desc");
+    if (cd) cd.textContent = isEs
+      ? "Corre este Comfort Reader + Servidor MCP de memoria en local con Docker o Python."
+      : "Run this Comfort Reader + MCP Memory Server locally with Docker or Python.";
+    var cl = document.getElementById("cta-link");
+    if (cl) cl.textContent = isEs ? "Descargar Reader y MCP ↗" : "Download Reader & MCP ↗";
+    var da = document.getElementById("btn-download-app");
+    if (da) da.textContent = isEs ? "⬇ Descargar App y MCP" : "⬇ Get Reader & MCP";
+    pickBestVoice();
+  }
+
   function scoreVoice(v) {
     var lang = (v.lang || "").toLowerCase();
     var name = (v.name || "").toLowerCase();
     var score = 0;
-    if (lang === "es-ar") score += 100;
-    else if (lang === "es-uy") score += 90;
-    else if (lang.indexOf("es") === 0) score += 10;
-    if (/female|mujer|femenin/.test(name)) score += 5;
-    if (/male|hombre|masculin/.test(name) && !/female/.test(name)) score -= 5;
+    if (currentLang === "es") {
+      if (lang === "es-mx" || lang === "es-ar") score += 100;
+      else if (lang.indexOf("es") === 0) score += 60;
+    } else {
+      if (lang === "en-us") score += 100;
+      else if (lang === "en-gb") score += 90;
+      else if (lang.indexOf("en") === 0) score += 60;
+    }
+    if (/natural|neural|google|microsoft/.test(name)) score += 10;
+    if (/female|woman|samantha|aria|jenny/.test(name)) score += 3;
     return score;
   }
 
@@ -1139,15 +1186,23 @@
     var voices = synth.getVoices();
     if (!voices.length) return;
     resolvedVoice = voices.slice().sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); })[0];
-    var tag = /^es-(ar|uy)$/i.test(resolvedVoice.lang) ? "" : " (no encontré es-AR/es-UY instalada -- esta es la mejor alternativa)";
-    voiceLabel.textContent = "🔊 " + resolvedVoice.name + " (" + resolvedVoice.lang + ")" + tag;
+    voiceLabel.textContent = "🔊 " + resolvedVoice.name + " (" + resolvedVoice.lang + ")";
   }
   if (synth) {
     pickBestVoice();
     synth.addEventListener("voiceschanged", pickBestVoice);
   } else {
-    btnPlay.textContent = "🔇 Sin soporte de voz en este navegador";
+    btnPlay.textContent = "🔇 Speech not supported";
   }
+
+  var btnLangToggle = document.getElementById("btn-lang");
+  if (btnLangToggle) {
+    btnLangToggle.addEventListener("click", function () {
+      if (synth) synth.cancel();
+      applyReaderLanguage(currentLang === "en" ? "es" : "en");
+    });
+  }
+  applyReaderLanguage(currentLang);
 
   function speak() {
     if (!synth || !speechBlocks.length) return;
