@@ -57,6 +57,11 @@ export function CaseStudiesSection({ initialFocus = null }: { initialFocus?: Foc
                 Study Philosophy &amp; Case Studies in Comfort Reader
               </a>
             </Button>
+            <Button asChild size="sm" variant="outline" className="rounded-full text-xs gap-1.5 border-primary/30">
+              <Link href="/book" onClick={() => trackEvent("book_preview_click", { source: "case_studies_section" })}>
+                📖 Upcoming Book: Digital Agency
+              </Link>
+            </Button>
             {activeTrack && (
               <Button
                 type="button"

@@ -41,6 +41,12 @@ export function Footer() {
             © {new Date().getFullYear()} {name}. All Rights Reserved.
           </p>
           <Link
+            href="/book"
+            className="text-xs text-muted-foreground underline underline-offset-4 hover:text-primary transition-colors"
+          >
+            Upcoming Book
+          </Link>
+          <Link
             href="/privacy"
             className="text-xs text-muted-foreground underline underline-offset-4 hover:text-primary transition-colors"
           >

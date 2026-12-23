@@ -95,7 +95,50 @@ The architecture behind these case studies separates responsibilities cleanly:
     return [
         {"name": "01_Start_Here.md", "content": start_here},
         {"name": "02_Engineering_Philosophy.md", "content": philosophy},
+        {"name": "03_Book_Preview_Digital_Agency.md", "content": build_book_preview()},
     ]
+
+
+def build_book_preview() -> str:
+    return """# Upcoming Book: Teoría de la Agencia Digital (Coming Soon)
+
+> *What happens when humanity is no longer the only source of complex agency on the planet — and how to build systems that act without taking away our freedom to decide.*
+
+**Interactive Landing & Bilingual Excerpt:** [christopheroreagalleta.is-a.dev/book](/book/)
+
+---
+
+## Central Thesis — `Agency > Intelligence`
+
+The historically decisive variable is not intelligence, but **agency**. Governance must begin when new forms of agency emerge — long before anything resembling consciousness appears.
+
+```text
+Information -> Knowledge -> Agency -> Intelligence -> Power
+```
+
+Neither models, assistants, harnesses, KG-RAG, MCP, ontologies, nor mid-layer probes are the center of this book — they are building blocks. That thesis is the center.
+
+---
+
+## Opening Excerpt — Prologue: Why I Started Distrusting Intelligence
+
+> *Every society needs control systems to function, yet every human being needs freedom to remain human. How do we build systems that expand our capacity to act without concentrating power or taking away our freedom to decide?*
+
+Late one night in 2020, while recovering from severe COVID-19 and trying to bring neural language models to real Spanish, my workstation fan spun at 6,000 RPM while an encoder-decoder model took over three seconds just to lemmatize everyday words. That night I replaced most of that neural flow with deterministic structures and explicit morphological rules, reserving the statistical model strictly for genuine contextual ambiguity. The fan went silent, latency dropped to microseconds, and the system became understandable again.
+
+Every production system since — from graph queries and custom vector models in Osaka to NASA telemetry auditing, LSEG, EY, and Blend — led to the same conclusion: **Architecture of Certainty is not really about AI. It is about building knowledge systems that distribute the capacity to understand and decide without sacrificing order, verifiability, or rigor.**
+
+---
+
+## Structure (Parts I–V)
+
+- **Prologue:** Why I Started Distrusting Intelligence
+- **Part I — From Intelligence to Agency:** Biological, social, economic, political, evolutionary, and digital agency.
+- **Part II — Why Model-Centric AI Collapses:** Probabilistic fluency vs. verifiable knowledge.
+- **Part III — Architecture of Certainty:** Shared ontologies, verifiable graphs, prior governance, and open protocols (MCP).
+- **Part IV — Empirical Production Evidence:** Real systems, latency/cost collapses, and reproducible benchmarks (the 6 Case Studies in this reader).
+- **Part V — Operable Cognitive Systems:** Expanding human agency without surrendering the freedom to decide.
+"""
 
 
 def build_case_studies() -> list[dict]:
