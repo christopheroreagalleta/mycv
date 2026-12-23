@@ -21,11 +21,17 @@
     return root.__SCHOOL_ACTIVE_DOC__ || null;
   }
 
+  function collectionNames(d) {
+    return Object.keys(d || {}).filter(function (k) {
+      return k !== "generated_at" && !/_html$/.test(k) && Array.isArray(d[k]);
+    });
+  }
+
   // ---------- MCP-equivalent local tools ----------
   function toolListar() {
     var d = getData();
     var out = [];
-    ["philosophy", "cases"].forEach(function (cat) {
+    collectionNames(d).forEach(function (cat) {
       (d[cat] || []).forEach(function (entry) {
         out.push({ collection: cat, name: entry.name });
       });
@@ -39,7 +45,7 @@
     var d = getData();
     var terms = q.split(/\s+/).filter(Boolean);
     var matches = [];
-    ["philosophy", "cases"].forEach(function (cat) {
+    collectionNames(d).forEach(function (cat) {
       (d[cat] || []).forEach(function (entry) {
         var text = entry.content || "";
         var lower = text.toLowerCase();
@@ -71,7 +77,7 @@
     var list = d[cat] || [];
     var found = list.filter(function (e) { return e.name === name; })[0];
     if (!found) {
-      ["philosophy", "cases"].some(function (c) {
+      collectionNames(d).some(function (c) {
         var hit = (d[c] || []).filter(function (e) { return e.name === name; })[0];
         if (hit) { found = hit; cat = c; return true; }
         return false;
