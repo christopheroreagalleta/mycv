@@ -9,6 +9,11 @@
       "id": "cases",
       "titulo": "Case Studies",
       "color": "#34d399"
+    },
+    {
+      "id": "projects",
+      "titulo": "Learn About My Projects",
+      "color": "#f59e0b"
     }
   ],
   "decisiones": "philosophy",
