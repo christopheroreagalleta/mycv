@@ -585,7 +585,7 @@
     } catch (e) { mermaidReady = false; }
   }
 
-  document.getElementById("generated-at").textContent = "Cargando...";
+  document.getElementById("generated-at").textContent = "Loading...";
 
   // ---------- construir listas (acordeon: click en el titulo expande/colapsa) ----------
   var EXPANDED = uiState.expanded || { notes: false, tasks: false, pres: false };
@@ -1300,14 +1300,14 @@
 
   function togglePause() {
     if (!synth) return;
-    if (synth.paused) { synth.resume(); btnPause.textContent = "⏸️ Pausar"; }
-    else { synth.pause(); btnPause.textContent = "▶️ Reanudar"; }
+    if (synth.paused) { synth.resume(); btnPause.textContent = currentLang === "es" ? "⏸️ Pausar" : "⏸️ Pause"; }
+    else { synth.pause(); btnPause.textContent = currentLang === "es" ? "▶️ Reanudar" : "▶️ Resume"; }
   }
   function stopSpeech() {
     queuePos = speakQueue.length;
     if (synth) synth.cancel();
     clearHighlight();
-    btnPause.disabled = true; btnStop.disabled = true; btnPause.textContent = "⏸️ Pausar";
+    btnPause.disabled = true; btnStop.disabled = true; btnPause.textContent = currentLang === "es" ? "⏸️ Pausar" : "⏸️ Pause";
   }
 
   btnPlay.addEventListener("click", speak);
@@ -1638,7 +1638,7 @@
     function pauseSpeechForBreak() {
       if (synth && synth.speaking && !synth.paused) {
         synth.pause();
-        btnPause.textContent = "▶️ Reanudar";
+        btnPause.textContent = currentLang === "es" ? "▶️ Reanudar" : "▶️ Resume";
       }
     }
 
@@ -1876,7 +1876,7 @@
       $("streak-text").textContent = "Llevas " + cfg.streakH + (cfg.streakH === 1 ? " hora" : " horas") +
         " seguidas. Antes de seguir, 15 a 20 minutos sin pantallas ni conversaciones. La lectura quedó en pausa.";
       streakOverlay.classList.add("open");
-      if (synth && synth.speaking && !synth.paused) { synth.pause(); btnPause.textContent = "▶️ Reanudar"; }
+      if (synth && synth.speaking && !synth.paused) { synth.pause(); btnPause.textContent = currentLang === "es" ? "▶️ Reanudar" : "▶️ Resume"; }
     }
     $("streak-reset").addEventListener("click", function () {
       streak.reset(Date.now()); saveStreak(); streakOverlay.classList.remove("open");
@@ -2215,6 +2215,30 @@
     } catch (e) {}
   })();
 
+  // Localize decision block labels rendered by upstream decisiones.js when viewing in English
+  (function () {
+    function localizeNode(root) {
+      if (currentLang === "es" || !root || !root.querySelectorAll) return;
+      var map = {
+        "Decidido": "Resolved",
+        "Para decidir ahora": "Open question",
+        "Espera a sus subtemas": "Waiting on sub-items",
+        "Todo decidido": "All resolved"
+      };
+      Array.prototype.forEach.call(root.querySelectorAll(".tema-res-label, .dec-alldone, .dec-badge, .dec-status"), function (el) {
+        var t = (el.textContent || "").trim();
+        if (map[t]) el.textContent = map[t];
+      });
+      Array.prototype.forEach.call(root.querySelectorAll(".dec-count"), function (el) {
+        el.textContent = (el.textContent || "").replace(/(\d+)\s+de\s+(\d+)\s+decididos/i, "$1 of $2 resolved");
+      });
+    }
+    var docEl = document.getElementById("doc");
+    if (docEl && window.MutationObserver) {
+      new MutationObserver(function () { localizeNode(docEl); }).observe(docEl, { childList: true, subtree: true });
+    }
+  })();
+
   // ---------- Tools dropdown ----------
   (function () {
     var btn = document.getElementById("btn-tools-menu");
@@ -2259,7 +2283,7 @@
   <div class="byt-controls">
     <div class="byt-row">
       <select id="byt-provider" aria-label="LLM Provider">
-        <option value="gemini">Google Gemini (2.5 Flash)</option>
+        <option value="gemini">Google Gemini (3.5 Flash Lite)</option>
         <option value="openai">OpenAI (GPT-4o Mini)</option>
         <option value="claude">Anthropic Claude (Sonnet)</option>
       </select>
