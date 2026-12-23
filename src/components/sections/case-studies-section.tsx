@@ -4,7 +4,7 @@ import { PORTFOLIO_DATA } from "@/lib/data";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Zap, ShieldCheck } from "lucide-react";
+import { ArrowRight, Zap, ShieldCheck, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
 import { useFocus } from "@/lib/focus-context";
@@ -49,8 +49,14 @@ export function CaseStudiesSection({ initialFocus = null }: { initialFocus?: Foc
           <p className="mx-auto mt-4 max-w-[700px] text-muted-foreground md:text-xl">
             Real-world systems demonstrating the convergence of platform thinking and execution rigor.
           </p>
-          {activeTrack && (
-            <div className="mt-4">
+          <div className="mt-4 flex flex-wrap justify-center gap-2">
+            <Button asChild size="sm" variant="secondary" className="rounded-full text-xs gap-1.5">
+              <a href="/school/">
+                <BookOpen className="h-3.5 w-3.5 text-primary" />
+                Study Philosophy &amp; Case Studies in Comfort Reader
+              </a>
+            </Button>
+            {activeTrack && (
               <Button
                 type="button"
                 size="sm"
@@ -60,8 +66,8 @@ export function CaseStudiesSection({ initialFocus = null }: { initialFocus?: Foc
               >
                 {showAll ? `Filter: ${activeTrack.label}` : `Show all (${case_studies.length})`}
               </Button>
-            </div>
-          )}
+            )}
+          </div>
         </div>
         
         <Carousel

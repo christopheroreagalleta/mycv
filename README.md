@@ -1,8 +1,21 @@
 # AI Architect | Semantic Systems & Enterprise Knowledge Graphs
 
 🌐 **Live Interactive Portfolio:** [https://christopheroreagalleta.is-a.dev](https://christopheroreagalleta.is-a.dev)
-- Focused views: [`/focus/ontology`](https://christopheroreagalleta.is-a.dev/focus/ontology) · [`/focus/agents`](https://christopheroreagalleta.is-a.dev/focus/agents) · [`/focus/data`](https://christopheroreagalleta.is-a.dev/focus/data) · [`/focus/quant`](https://christopheroreagalleta.is-a.dev/focus/quant) · [`/focus/consulting`](https://christopheroreagalleta.is-a.dev/focus/consulting) · [`/focus/all`](https://christopheroreagalleta.is-a.dev/focus/all)
-- Privacy & Analytics Notice: [`/privacy`](https://christopheroreagalleta.is-a.dev/privacy)
+- **School of Thought (Comfort Reader + Case Studies + Ask AI BYT):** [`/school/`](https://christopheroreagalleta.is-a.dev/school/)
+- **Focused views:** [`/focus/ontology`](https://christopheroreagalleta.is-a.dev/focus/ontology) · [`/focus/agents`](https://christopheroreagalleta.is-a.dev/focus/agents) · [`/focus/data`](https://christopheroreagalleta.is-a.dev/focus/data) · [`/focus/quant`](https://christopheroreagalleta.is-a.dev/focus/quant) · [`/focus/consulting`](https://christopheroreagalleta.is-a.dev/focus/consulting) · [`/focus/all`](https://christopheroreagalleta.is-a.dev/focus/all)
+- **Privacy & Analytics Notice:** [`/privacy`](https://christopheroreagalleta.is-a.dev/privacy)
+
+---
+
+## 🧩 Use This Portfolio as a Template
+
+This repository works as an **open-source, data-driven portfolio template** hosted on GitHub Pages (Next.js static export + Node.js 24 CI):
+
+1. **Fork or clone** `christopheroreagalleta/mycv`.
+2. **Edit your data in one file:** update [`src/data.json`](src/data.json) (`profile`, `executive_summary`, `live_deployed_products`, `case_studies`, `featured_projects`, `experience`, etc.) and customize your role tracks in [`src/lib/focus-tracks.ts`](src/lib/focus-tracks.ts).
+3. **Add your deep-dive Markdown case studies** in [`docs/`](docs/) (with Mermaid diagrams supported out of the box).
+4. **Automatic `/school/` Comfort Reader sync:** on every push to `main`, [`.github/workflows/github-actions-build.yaml`](.github/workflows/github-actions-build.yaml) pulls the latest Comfort Reader UI from [`wrapper_learning`](https://github.com/christopheroreagalleta/wrapper_learning) and runs [`scripts/generate-school-data.py`](scripts/generate-school-data.py) to publish your philosophy, case studies, project guides, Text-to-Speech (`EN/ES`), and **Bring Your Own Token (`Ask AI`)** assistant at `/school/`.
+5. **Update your CNAME & GTM tag** in `.github/workflows/github-actions-build.yaml` and `src/app/layout.tsx`, then push to `main`.
 
 ---
 
@@ -25,7 +38,7 @@ I specialize in architecting **semantic infrastructure** that eliminates halluci
 
 ### Technical Architecture & Platform Engineering
 
-#### [Case Study 1: Enterprise Knowledge Graph Platform (EPC Data)](Case_Study_1_EPC_Knowledge_Graph.md)
+#### [Case Study 1: Enterprise Knowledge Graph Platform (EPC Data)](docs/Case_Study_1_EPC_Knowledge_Graph.md)
 
 **The Challenge:** Transform hyper-complex engineering, procurement, and construction documentation into a deterministic, production-grade knowledge platform.
 
@@ -40,7 +53,7 @@ I specialize in architecting **semantic infrastructure** that eliminates halluci
 
 ---
 
-#### [Case Study 2: Reusable Autonomous Ontology Creation Framework](Case_Study_2_Autonomous_Ontology_Framework.md)
+#### [Case Study 2: Reusable Autonomous Ontology Creation Framework](docs/Case_Study_2_Autonomous_Ontology_Framework.md)
 
 **The Challenge:** Create a **platform framework** for enterprise ontology generation that can scale across domains without manual governance workshops.
 
@@ -56,7 +69,7 @@ I specialize in architecting **semantic infrastructure** that eliminates halluci
 
 ---
 
-#### [Case Study 4: Automated AI Risk Auditing & Compliance Gateway](Case_Study_4_Automated_AI_Risk_Auditing.md)
+#### [Case Study 4: Automated AI Risk Auditing & Compliance Gateway](docs/Case_Study_4_Automated_AI_Risk_Auditing.md)
 
 **The Challenge:** Automate real-time risk auditing and compliance for high-dimensional production embeddings in regulated environments.
 
@@ -74,7 +87,7 @@ I specialize in architecting **semantic infrastructure** that eliminates halluci
 
 ### Organizational Architecture & Strategic Enablement
 
-#### [Case Study 3: Enterprise AI Capability Scaling — From Blueprint to Inclusive Academy to Operations](Case_Study_3_Enterprise_AI_Capability_Scaling.md)
+#### [Case Study 3: Enterprise AI Capability Scaling — From Blueprint to Inclusive Academy to Operations](docs/Case_Study_3_Enterprise_AI_Capability_Scaling.md)
 
 **The Unified Challenge:** Organizations need four interconnected systems to scale AI sustainably: clear organizational structure, effective horizontal enablement, inclusive learning design, and resilient operations under pressure.
 
@@ -113,7 +126,7 @@ I specialize in architecting **semantic infrastructure** that eliminates halluci
 - ✅ Understanding that AI maturity is organizational, not technical
 
 ---
-#### [Case Study 5: Deterministic Ontology Engine & Medallion Pipeline](Case_Study_5_Deterministic%20Ontology%20Engine%20%26%20Medallion%20Pipeline.md)
+#### [Case Study 5: Deterministic Ontology Engine & Medallion Pipeline](docs/Case_Study_5_Deterministic%20Ontology%20Engine%20%26%20Medallion%20Pipeline.md)
 
 **The Challenge:** Eliminate unsustainable cloud token costs and runtime non-determinism in multi-agent LLM loops processing unstructured Fortune 100 documentation.
 
@@ -127,7 +140,7 @@ I specialize in architecting **semantic infrastructure** that eliminates halluci
 
 ---
 
-#### [Case Study 6: Statistical Governance & Production Data Auditing](Case_Study_6_Retrospective_Data_Auditing.md)
+#### [Case Study 6: Statistical Governance & Production Data Auditing](docs/Case_Study_6_Retrospective_Data_Auditing.md)
 
 **The Challenge:** Prevent silent data leakage, target contamination, temporal leakage, and statistical bias before analytical models reach production.
 

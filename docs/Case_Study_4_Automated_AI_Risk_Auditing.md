@@ -116,8 +116,8 @@ Instead of triggering an unsustainable, full-network retraining cycle or taking 
 
 ```mermaid
 graph LR
-    A[Raw Vectors (3,072D)] --> B[Geometric Filter]
-    B --> C[Knowledge Graph Contrast]
+    A["Raw Vectors (3,072D)"] --> B["Geometric Filter"]
+    B --> C["Knowledge Graph Contrast"]
     C --> D["Localized Remapping (Dynamic Correction)"]
 ```
 
