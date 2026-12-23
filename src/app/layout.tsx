@@ -68,21 +68,8 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500&display=swap"
           rel="stylesheet"
         />
-        {/* Google Tag Manager */}
-        <Script id="gtm" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5FQTSLCW');`}
-        </Script>
-        {/* End Google Tag Manager */}
-        {/* Google Analytics 4 */}
-        <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-DV2M2H4CG3"
-          strategy="afterInteractive"
-        />
-        <Script id="ga4" strategy="afterInteractive">
+        {/* Google Tag Manager + Consent Mode v2 */}
+        <Script id="gtm-consent" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 var storedConsent = null;
@@ -92,11 +79,16 @@ gtag('consent', 'default', {
   ad_storage: 'denied',
   ad_user_data: 'denied',
   ad_personalization: 'denied'
-});
-gtag('js', new Date());
-gtag('config', 'G-DV2M2H4CG3');`}
+});`}
         </Script>
-        {/* End Google Analytics 4 */}
+        <Script id="gtm" strategy="afterInteractive">
+          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5FQTSLCW');`}
+        </Script>
+        {/* End Google Tag Manager */}
       </head>
       <body className="font-body antialiased">
         {/* Google Tag Manager (noscript) */}
