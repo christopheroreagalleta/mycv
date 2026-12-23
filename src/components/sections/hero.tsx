@@ -1,6 +1,6 @@
 
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { PORTFOLIO_DATA } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
@@ -8,10 +8,20 @@ import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Linkedin, FileText, ChevronDown, ChevronUp } from "lucide-react";
 import { getIcon, getSkillIcon, cn } from "@/lib/utils";
+import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
 
-export function Hero() {
+export function Hero({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { profile, executive_summary, technical_arsenal } = PORTFOLIO_DATA;
   const [showAllSkills, setShowAllSkills] = useState(false);
+  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
+
+  useEffect(() => {
+    if (!initialFocus) {
+      setFocusSlug(getFocusSlugFromWindow());
+    }
+  }, [initialFocus]);
+
+  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
 
   const skills = Object.values(technical_arsenal).flat().map(skillName => ({
     name: skillName,
@@ -20,7 +30,8 @@ export function Hero() {
 
   const profileImage = PlaceHolderImages.find(p => p.id === "profile");
   const { linkedin: linkedinUrl, resume_url } = profile.contact;
-  const bio = profile.tagline || executive_summary.philosophy;
+  const badgeText = activeTrack ? activeTrack.badgeTitle : profile.title;
+  const bio = activeTrack ? activeTrack.tagline : (profile.tagline || executive_summary.philosophy);
 
   const initialSkills = skills.slice(0, 6);
   const additionalSkills = skills.slice(6);
@@ -53,7 +64,7 @@ export function Hero() {
       <div className="container relative z-20 py-20 md:py-0">
         <div className="max-w-3xl">
           <div className="inline-block px-3 py-1 mb-6 text-[10px] font-bold tracking-[0.2em] text-primary uppercase bg-primary/10 rounded-full border border-primary/20">
-            {profile.title}
+            {badgeText}
           </div>
           
           <h1 className="mb-6 text-4xl font-extrabold tracking-tight md:text-6xl lg:text-7xl font-headline text-white leading-tight">

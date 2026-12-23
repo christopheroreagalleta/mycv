@@ -1,17 +1,27 @@
 'use client';
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { PORTFOLIO_DATA } from "@/lib/data";
 import { ProjectCard } from "@/components/project-card";
 import type { Project } from "@/lib/types";
 import { getSkillIcon, slugify } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronUp } from "lucide-react";
+import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
 
-export function ProjectsGrid() {
+export function ProjectsGrid({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { description, projects } = PORTFOLIO_DATA.featured_projects;
+  const initialTrack = initialFocus ? resolveFocusTrack(initialFocus) : null;
   const [showAll, setShowAll] = useState(false);
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [activeFilter, setActiveFilter] = useState(initialTrack ? initialTrack.preferredFilter : "All");
   const projectsSectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!initialFocus) {
+      const slug = getFocusSlugFromWindow();
+      const track = slug ? resolveFocusTrack(slug) : null;
+      if (track) setActiveFilter(track.preferredFilter);
+    }
+  }, [initialFocus]);
 
   const FILTERS = ["All", "MCP & Agents", "Enterprise AI", "Data & Auditing", "Open Source", "Apps & Math"];
 
