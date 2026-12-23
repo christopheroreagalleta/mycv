@@ -413,40 +413,40 @@
     </div>
   </header>
 
-  <div id="breaks-panel" role="dialog" aria-label="Recordatorio de descansos">
-    <label><span>Activar recordatorio</span><input type="checkbox" id="brk-enabled"></label>
-    <label><span>Trabajo (min)</span><input type="number" id="brk-work" min="1" max="240" step="1"></label>
-    <label><span>Descanso (min)</span><input type="number" id="brk-break" min="1" max="60" step="1"></label>
+  <div id="breaks-panel" role="dialog" aria-label="Break reminder">
+    <label><span>Enable reminder</span><input type="checkbox" id="brk-enabled"></label>
+    <label><span>Work (min)</span><input type="number" id="brk-work" min="1" max="240" step="1"></label>
+    <label><span>Break (min)</span><input type="number" id="brk-break" min="1" max="60" step="1"></label>
     <div class="hint" id="brk-status"></div>
-    <div class="row"><span>Avisos del sistema</span><button type="button" id="brk-notify">Activar</button></div>
-    <button type="button" id="brk-reset">Reiniciar conteo</button>
-    <p class="hint">Cuenta el tiempo mientras esta página esté abierta, aunque estés en otra pestaña o ventana. Al cumplirse, pausa la lectura y abre un descanso con cuenta atrás; si no la estás mirando, avisa con un tono y, si activas los avisos del sistema, con una notificación.</p>
-    <h4>Pausas cortas</h4>
-    <label><span>Micro-pausa de 20 s al cambiar de documento</span><input type="checkbox" id="cmf-micro"></label>
-    <label><span>20-20-20: mirar lejos 20 s cada 20 min</span><input type="checkbox" id="cmf-eyes"></label>
-    <label><span>Cierre de racha</span><input type="checkbox" id="cmf-streak"></label>
-    <label><span>Racha (horas)</span><input type="number" id="cmf-streak-h" min="1" max="8" step="1"></label>
-    <h4>Bloques temáticos</h4>
-    <textarea id="blk-text" aria-label="Bloques, uno por línea: Nombre = minutos"></textarea>
-    <div class="row"><button type="button" id="blk-start">Empezar bloques</button><button type="button" id="blk-stop">Terminar</button></div>
-    <p class="hint">Uno por línea: <code>Nombre = minutos</code>. El bloque actual se ve arriba y avisa al cambiar.</p>
+    <div class="row"><span>System notifications</span><button type="button" id="brk-notify">Enable</button></div>
+    <button type="button" id="brk-reset">Reset timer</button>
+    <p class="hint">Tracks reading time while this tab is open. When a session ends, reading pauses for a countdown break.</p>
+    <h4>Short pauses</h4>
+    <label><span>20s micro-pause when switching docs</span><input type="checkbox" id="cmf-micro"></label>
+    <label><span>20-20-20: look away 20s every 20m</span><input type="checkbox" id="cmf-eyes"></label>
+    <label><span>Streak wrap-up</span><input type="checkbox" id="cmf-streak"></label>
+    <label><span>Streak (hours)</span><input type="number" id="cmf-streak-h" min="1" max="8" step="1"></label>
+    <h4>Focus blocks</h4>
+    <textarea id="blk-text" aria-label="Blocks, one per line: Name = minutes"></textarea>
+    <div class="row"><button type="button" id="blk-start">Start blocks</button><button type="button" id="blk-stop">Stop</button></div>
+    <p class="hint">One per line: <code>Name = minutes</code>. The active block appears in the top bar.</p>
   </div>
 
-  <div id="micro-overlay" class="calm-overlay" role="alertdialog" aria-live="polite" aria-label="Micro-pausa">
+  <div id="micro-overlay" class="calm-overlay" role="alertdialog" aria-live="polite" aria-label="Micro-pause">
     <div class="box">
-      <h2>Cierra los ojos</h2>
+      <h2>Close your eyes</h2>
       <div class="clock" id="micro-clock">20</div>
-      <p>Suelta el mouse, apoya la espalda y respira hondo. El documento ya está abierto detrás.</p>
-      <button type="button" id="micro-skip">Saltar</button>
+      <p>Let go of the mouse, relax your shoulders, and take a slow breath. Your document is ready behind this.</p>
+      <button type="button" id="micro-skip">Skip</button>
     </div>
   </div>
 
-  <div id="streak-overlay" class="calm-overlay" role="alertdialog" aria-live="polite" aria-label="Cierre de racha">
+  <div id="streak-overlay" class="calm-overlay" role="alertdialog" aria-live="polite" aria-label="Streak wrap-up">
     <div class="box">
-      <h2>Cierre de racha</h2>
-      <p id="streak-text">Llevas varias horas seguidas. Antes de seguir, 15 a 20 minutos sin pantallas ni conversaciones. La lectura quedó en pausa.</p>
-      <button type="button" id="streak-reset">Ya descansé, empezar de nuevo</button>
-      <button type="button" id="streak-snooze">30 min más</button>
+      <h2>Time for a real break</h2>
+      <p id="streak-text">You have been studying for several hours. Take 15–20 minutes away from screens. Reading is paused.</p>
+      <button type="button" id="streak-reset">I rested, start fresh</button>
+      <button type="button" id="streak-snooze">30 more min</button>
     </div>
   </div>
 
@@ -646,7 +646,7 @@
     var listEl = document.getElementById(listId);
     listEl.innerHTML = "";
     if (!mdFiles.length && !htmlFiles.length) {
-      listEl.innerHTML = '<div class="empty-hint">Vacío.</div>';
+      listEl.innerHTML = '<div class="empty-hint">Empty.</div>';
       return;
     }
     // Subgrupos de 10 en 10, como dropdown -- automatico en cada render. Solo
@@ -1491,7 +1491,7 @@
     DATA = data;
     window.__SCHOOL_DATA__ = data;
     document.getElementById("generated-at").textContent = DATA.generated_at
-      ? (live ? "Actualizado: " : "Generado: ") + DATA.generated_at
+      ? (live ? "Updated: " : "Generated: ") + DATA.generated_at
       : "";
     updateCounts();
     if (!listenersWired) { wireHeaderListeners(); listenersWired = true; }
