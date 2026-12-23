@@ -4,7 +4,7 @@ import { PORTFOLIO_DATA } from "@/lib/data";
 import "./globals.css";
 import Script from "next/script";
 
-const SITE_URL = "https://christopheroreagalleta.github.io/mycv";
+const SITE_URL = "https://christopheroreagalleta.is-a.dev";
 const { profile, site } = PORTFOLIO_DATA;
 const SITE_TITLE = `${profile.name} — ${profile.title}`;
 

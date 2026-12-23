@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://christopheroreagalleta.github.io/mycv/sitemap.xml',
+    sitemap: 'https://christopheroreagalleta.is-a.dev/sitemap.xml',
   };
 }

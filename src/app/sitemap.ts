@@ -5,7 +5,7 @@ import { slugify } from '@/lib/utils'
 export const dynamic = 'force-static';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = 'https://christopheroreagalleta.github.io/mycv';
+  const siteUrl = 'https://christopheroreagalleta.is-a.dev';
 
   const projectUrls = PORTFOLIO_DATA.featured_projects.projects.map((project) => ({
     url: `${siteUrl}/projects/${slugify(project.title)}`,
