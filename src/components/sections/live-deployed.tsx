@@ -7,70 +7,23 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
 import { useFocus } from "@/lib/focus-context";
-
-type DeployedItem = {
-  id: string;
-  name: string;
-  badge: string;
-  isCommercial?: boolean;
-  description: string;
-  primaryLabel: string;
-  primaryUrl: string;
-  secondaryLabel?: string;
-  secondaryUrl?: string;
-  tags: string[];
-};
-
-const DEPLOYED_PRODUCTS: DeployedItem[] = [
-  {
-    id: "lau-quant-engine",
-    name: "LAU Quant Engine",
-    badge: "Commercial SaaS · Live",
-    isCommercial: true,
-    description:
-      "Quantitative Wealth OS & MCP Server: Markowitz optimization, Defense/Attack correlation roles, Monte Carlo inflation-adjusted simulations, Z-Score/RSI buy signals, Mexican Wealth & Tax Planner (PPR + Mortgage), integrated AI Chat, PWA + QR login, and self-hosted local deployment.",
-    primaryLabel: "Open Live App",
-    primaryUrl: "https://lau-quant-engine.com",
-    secondaryLabel: "Dashboard",
-    secondaryUrl: "https://lau-quant-engine.com/dashboard",
-    tags: ["Stripe SaaS", "Cloud Run + Firebase", "FastMCP", "Local Engine"],
-  },
-  {
-    id: "gamedeck-hub",
-    name: "MyGameDeck & NFC Cards",
-    badge: "Phygital Product · Live",
-    isCommercial: true,
-    description:
-      "Collectible NTAG215 NFC gaming card system & PWA backed by a Medallion gaming telemetry pipeline analyzing 14 years of Xbox completion behavior.",
-    primaryLabel: "Launch App",
-    primaryUrl: "https://mygamedeck.com/",
-    secondaryLabel: "Order NFC Cards",
-    secondaryUrl: "https://mygamedeck.com/landing/",
-    tags: ["PWA", "NTAG215 NFC", "Medallion Pipeline"],
-  },
-  {
-    id: "suanpan-abacus",
-    name: "Suanpan 2/5 Linear Algebra",
-    badge: "Interactive App · Live",
-    description:
-      "Interactive Chinese abacus simulator that teaches step-by-step linear equation solving using analog computing methods.",
-    primaryLabel: "Launch Simulator",
-    primaryUrl: "https://christopheroreagalleta.github.io/Algebra-lineal-abaco/",
-    tags: ["TypeScript", "React", "Linear Algebra"],
-  },
-];
+import { PORTFOLIO_DATA } from "@/lib/data";
+import type { LiveDeployedProduct } from "@/lib/types";
 
 export function LiveDeployedSection({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { activeSlug } = useFocus();
   const [showAll, setShowAll] = useState(false);
 
+  const products: LiveDeployedProduct[] = PORTFOLIO_DATA.live_deployed_products ?? [];
+  if (products.length === 0) return null;
+
   const activeTrack = activeSlug ? resolveFocusTrack(activeSlug) : null;
   const visibleProducts =
     activeTrack && !showAll
       ? activeTrack.liveProductIds
-          .map((id) => DEPLOYED_PRODUCTS.find((p) => p.id === id))
-          .filter((p): p is DeployedItem => Boolean(p))
-      : DEPLOYED_PRODUCTS;
+          .map((id) => products.find((p) => p.id === id))
+          .filter((p): p is LiveDeployedProduct => Boolean(p))
+      : products;
 
   return (
     <section id="live-products" className="py-12 md:py-20 border-b border-border/50 bg-background">
@@ -98,7 +51,7 @@ export function LiveDeployedSection({ initialFocus = null }: { initialFocus?: Fo
               onClick={() => setShowAll((prev) => !prev)}
               className="self-start md:self-auto"
             >
-              {showAll ? `Filter: ${activeTrack.label}` : `Show all (${DEPLOYED_PRODUCTS.length})`}
+              {showAll ? `Filter: ${activeTrack.label}` : `Show all (${products.length})`}
             </Button>
           )}
         </div>

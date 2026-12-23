@@ -163,10 +163,24 @@ export type BeyondTheCode = {
   interests: BeyondTheCodeInterest[];
 };
 
+export type LiveDeployedProduct = {
+  id: string;
+  name: string;
+  badge: string;
+  isCommercial?: boolean;
+  description: string;
+  primaryLabel: string;
+  primaryUrl: string;
+  secondaryLabel?: string;
+  secondaryUrl?: string;
+  tags: string[];
+};
+
 export type PortfolioData = {
   portfolio_metadata: PortfolioMetadata;
   profile: Profile;
   executive_summary: ExecutiveSummary;
+  live_deployed_products?: LiveDeployedProduct[];
   case_studies: CaseStudy[];
   professional_experience: Experience[];
   independent_consulting_and_rd: ConsultingRD[];

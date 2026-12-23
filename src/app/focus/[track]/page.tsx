@@ -52,9 +52,9 @@ export default async function FocusTrackPage({
   const bannerFocus: FocusSlug | "all" | null = track === "all" ? "all" : slug;
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <Header />
-      <FocusProvider initialFocus={bannerFocus} defaultExpanded>
+    <FocusProvider initialFocus={bannerFocus} defaultExpanded>
+      <div className="flex min-h-screen flex-col bg-background">
+        <Header />
         <main className="flex-1">
           <Hero initialFocus={slug} />
           <FocusBanner initialFocus={bannerFocus} />
@@ -71,9 +71,9 @@ export default async function FocusTrackPage({
           <CommunityLeadership />
           <BeyondTheCode />
         </main>
-      </FocusProvider>
-      <Footer />
-      <FloatingNav />
-    </div>
+        <Footer />
+        <FloatingNav />
+      </div>
+    </FocusProvider>
   );
 }

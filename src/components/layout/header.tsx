@@ -1,3 +1,5 @@
+"use client";
+
 import Link from "next/link";
 import { Code, PanelRight } from "lucide-react";
 
@@ -5,9 +7,11 @@ import { PORTFOLIO_DATA, siteConfig } from "@/lib/data";
 import { getIcon, cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { useFocus } from "@/lib/focus-context";
 
 export function Header() {
   const { profile } = PORTFOLIO_DATA;
+  const { resetFocus } = useFocus();
 
   const socials = [
     {
@@ -42,7 +46,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex items-center">
-          <Link href="/" className="mr-6 flex items-center space-x-2">
+          <Link href="/" onClick={() => resetFocus()} className="mr-6 flex items-center space-x-2">
             <Code className="h-6 w-6 text-primary" />
             <span className="font-bold">{siteConfig.brandName}</span>
           </Link>

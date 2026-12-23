@@ -16,6 +16,7 @@ type FocusContextValue = {
   expanded: boolean;
   selectFocus: (slug: FocusSlug) => void;
   selectAll: () => void;
+  resetFocus: () => void;
 };
 
 const FocusContext = createContext<FocusContextValue>({
@@ -24,6 +25,7 @@ const FocusContext = createContext<FocusContextValue>({
   expanded: false,
   selectFocus: () => {},
   selectAll: () => {},
+  resetFocus: () => {},
 });
 
 export function FocusProvider({
@@ -76,12 +78,23 @@ export function FocusProvider({
     updateUrl("all");
   };
 
+  const resetFocus = () => {
+    setFocus(null);
+    setExpanded(false);
+    if (typeof window !== "undefined") {
+      if (window.location.pathname === "/") {
+        window.history.replaceState(null, "", "/");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const activeSlug: FocusSlug | null =
     focus && focus !== "all" ? (resolveFocusTrack(focus)?.slug ?? null) : null;
 
   return (
     <FocusContext.Provider
-      value={{ focus, activeSlug, expanded, selectFocus, selectAll }}
+      value={{ focus, activeSlug, expanded, selectFocus, selectAll, resetFocus }}
     >
       {children}
     </FocusContext.Provider>

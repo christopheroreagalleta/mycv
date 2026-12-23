@@ -1398,5 +1398,40 @@
         "icon": "Gamepad2"
       }
     ]
-  }
+  },
+  "live_deployed_products": [
+    {
+      "id": "lau-quant-engine",
+      "name": "LAU Quant Engine",
+      "badge": "Commercial SaaS · Live",
+      "isCommercial": true,
+      "description": "Quantitative Wealth OS & MCP Server: Markowitz optimization, Defense/Attack correlation roles, Monte Carlo inflation-adjusted simulations, Z-Score/RSI buy signals, Mexican Wealth & Tax Planner (PPR + Mortgage), integrated AI Chat, PWA + QR login, and self-hosted local deployment.",
+      "primaryLabel": "Open Live App",
+      "primaryUrl": "https://lau-quant-engine.com",
+      "secondaryLabel": "Dashboard",
+      "secondaryUrl": "https://lau-quant-engine.com/dashboard",
+      "tags": ["Stripe SaaS", "Cloud Run + Firebase", "FastMCP", "Local Engine"]
+    },
+    {
+      "id": "gamedeck-hub",
+      "name": "MyGameDeck & NFC Cards",
+      "badge": "Phygital Product · Live",
+      "isCommercial": true,
+      "description": "Collectible NTAG215 NFC gaming card system & PWA backed by a Medallion gaming telemetry pipeline analyzing 14 years of Xbox completion behavior.",
+      "primaryLabel": "Launch App",
+      "primaryUrl": "https://mygamedeck.com/",
+      "secondaryLabel": "Order NFC Cards",
+      "secondaryUrl": "https://mygamedeck.com/landing/",
+      "tags": ["PWA", "NTAG215 NFC", "Medallion Pipeline"]
+    },
+    {
+      "id": "suanpan-abacus",
+      "name": "Suanpan 2/5 Linear Algebra",
+      "badge": "Interactive App · Live",
+      "description": "Interactive Chinese abacus simulator that teaches step-by-step linear equation solving using analog computing methods.",
+      "primaryLabel": "Launch Simulator",
+      "primaryUrl": "https://christopheroreagalleta.github.io/Algebra-lineal-abaco/",
+      "tags": ["TypeScript", "React", "Linear Algebra"]
+    }
+  ]
 }

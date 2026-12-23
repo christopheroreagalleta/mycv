@@ -50,9 +50,9 @@ export default async function Home() {
   const posts = await getMediumPosts();
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <Header />
-      <FocusProvider>
+    <FocusProvider>
+      <div className="flex min-h-screen flex-col bg-background">
+        <Header />
         <main className="flex-1">
           <Hero />
           <FocusBanner />
@@ -72,9 +72,9 @@ export default async function Home() {
             <BeyondTheCode />
           </FocusGate>
         </main>
-      </FocusProvider>
-      <Footer />
-      <FloatingNav />
-    </div>
+        <Footer />
+        <FloatingNav />
+      </div>
+    </FocusProvider>
   );
 }
