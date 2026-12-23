@@ -30,6 +30,10 @@
   },
   "sections": [
     {
+      "id": "live-products",
+      "label": "Live Apps"
+    },
+    {
       "id": "case-studies",
       "label": "Case Studies"
     },
@@ -862,18 +866,18 @@
       },
       {
         "id": "lau-local-agentic-utility",
-        "title": "LAU | Local Agentic Utility",
+        "title": "LAU Quant Engine | Wealth OS & MCP Server",
         "year": 2026,
-        "category": "Fintech / Agentic Utilities",
-        "description": "Designed a privacy-first agentic investment platform that optimizes portfolios using advanced mathematical models while keeping user data under direct control.",
+        "category": "Fintech / Commercial SaaS & MCP",
+        "description": "Built and deployed a full-stack quantitative wealth platform combining Markowitz optimization, Defense/Attack correlation roles, Monte Carlo inflation-adjusted simulations, Z-Score/RSI buy signals, a Mexican Wealth & Tax Planner (cascades, goals, PPR/mortgage deductions), integrated multi-LLM AI chat, PWA + QR login, and self-hosted local deployment.",
         "src": "https://christopheroreagalleta.github.io/lau-join-now/Lau.jpeg",
         "tech_stack": [
-          "Agentic AI",
-          "Automated Trading",
-          "Mathematical Optimization",
-          "Private Infrastructure",
-          "Security by Design",
-          "Server Deployment"
+          "FastAPI / FastMCP",
+          "Markowitz & Monte Carlo",
+          "Firebase Auth & Firestore",
+          "Stripe Billing",
+          "Google Cloud Run",
+          "PWA + Local Deploy"
         ],
         "links": [
           {

@@ -2,6 +2,7 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
+import { LiveDeployedSection } from "@/components/sections/live-deployed";
 import { ProjectsGrid } from "@/components/sections/projects-grid";
 import { CaseStudiesSection } from "@/components/sections/case-studies-section";
 import { Experience } from "@/components/sections/experience";
@@ -50,6 +51,7 @@ export default async function Home() {
       <Header />
       <main className="flex-1">
         <Hero />
+        <LiveDeployedSection />
         <ExecutiveSummary />
         <CaseStudiesSection />
         <TechnicalArsenal />
