@@ -8,20 +8,15 @@ import { buttonVariants } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Linkedin, FileText, ChevronDown, ChevronUp } from "lucide-react";
 import { getIcon, getSkillIcon, cn } from "@/lib/utils";
-import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
+import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
+import { useFocus } from "@/lib/focus-context";
 
 export function Hero({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { profile, executive_summary, technical_arsenal } = PORTFOLIO_DATA;
   const [showAllSkills, setShowAllSkills] = useState(false);
-  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
+  const { activeSlug } = useFocus();
 
-  useEffect(() => {
-    if (!initialFocus) {
-      setFocusSlug(getFocusSlugFromWindow());
-    }
-  }, [initialFocus]);
-
-  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
+  const activeTrack = activeSlug ? resolveFocusTrack(activeSlug) : null;
 
   const skills = Object.values(technical_arsenal).flat().map(skillName => ({
     name: skillName,

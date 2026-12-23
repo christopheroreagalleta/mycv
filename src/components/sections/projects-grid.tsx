@@ -6,29 +6,21 @@ import type { Project } from "@/lib/types";
 import { getSkillIcon, slugify } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { ChevronDown, ChevronUp } from "lucide-react";
-import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
+import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
+import { useFocus } from "@/lib/focus-context";
 
 export function ProjectsGrid({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { description, projects } = PORTFOLIO_DATA.featured_projects;
-  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
-  const initialTrack = initialFocus ? resolveFocusTrack(initialFocus) : null;
+  const { activeSlug } = useFocus();
+  const activeTrack = activeSlug ? resolveFocusTrack(activeSlug) : null;
+  const focusFilterLabel = activeTrack ? `Focus: ${activeTrack.label}` : null;
   const [showAll, setShowAll] = useState(false);
-  const [activeFilter, setActiveFilter] = useState(initialTrack ? `Focus: ${initialTrack.label}` : "All");
+  const [activeFilter, setActiveFilter] = useState(focusFilterLabel ?? "All");
   const projectsSectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (!initialFocus) {
-      const slug = getFocusSlugFromWindow();
-      const track = slug ? resolveFocusTrack(slug) : null;
-      if (track) {
-        setFocusSlug(slug);
-        setActiveFilter(`Focus: ${track.label}`);
-      }
-    }
-  }, [initialFocus]);
-
-  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
-  const focusFilterLabel = activeTrack ? `Focus: ${activeTrack.label}` : null;
+    setActiveFilter(focusFilterLabel ?? "All");
+  }, [focusFilterLabel]);
   const FILTERS = [
     ...(focusFilterLabel ? [focusFilterLabel] : []),
     "All",

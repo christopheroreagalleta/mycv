@@ -1,21 +1,15 @@
 "use client";
-import { useEffect, useState } from "react";
 import { PORTFOLIO_DATA } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { getSkillIcon, getIcon } from "@/lib/utils";
-import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
+import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
+import { useFocus } from "@/lib/focus-context";
 
 export function TechnicalArsenal({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { technical_arsenal } = PORTFOLIO_DATA;
-  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
+  const { activeSlug } = useFocus();
 
-  useEffect(() => {
-    if (!initialFocus) {
-      setFocusSlug(getFocusSlugFromWindow());
-    }
-  }, [initialFocus]);
-
-  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
+  const activeTrack = activeSlug ? resolveFocusTrack(activeSlug) : null;
 
   const CATEGORY_TITLES: Record<string, string> = {
     architectural_patterns: "Architectural Patterns",

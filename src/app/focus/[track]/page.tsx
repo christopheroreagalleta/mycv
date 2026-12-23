@@ -17,6 +17,7 @@ import { Awards } from "@/components/sections/awards";
 import { CommunityLeadership } from "@/components/sections/community-leadership";
 import { BeyondTheCode } from "@/components/sections/beyond-the-code";
 import { FOCUS_TRACKS, type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
+import { FocusProvider } from "@/lib/focus-context";
 
 export function generateStaticParams() {
   return [...Object.keys(FOCUS_TRACKS), "all"].map((track) => ({ track }));
@@ -53,22 +54,24 @@ export default async function FocusTrackPage({
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
-      <main className="flex-1">
-        <Hero initialFocus={slug} />
-        <FocusBanner initialFocus={bannerFocus} />
-        <LiveDeployedSection initialFocus={slug} />
-        <ExecutiveSummary />
-        <CaseStudiesSection initialFocus={slug} />
-        <TechnicalArsenal initialFocus={slug} />
-        <ProjectsGrid initialFocus={slug} />
-        <Experience />
-        <Consulting />
-        <Education />
-        <Certifications />
-        <Awards />
-        <CommunityLeadership />
-        <BeyondTheCode />
-      </main>
+      <FocusProvider initialFocus={bannerFocus} defaultExpanded>
+        <main className="flex-1">
+          <Hero initialFocus={slug} />
+          <FocusBanner initialFocus={bannerFocus} />
+          <LiveDeployedSection initialFocus={slug} />
+          <ExecutiveSummary />
+          <CaseStudiesSection initialFocus={slug} />
+          <TechnicalArsenal initialFocus={slug} />
+          <ProjectsGrid initialFocus={slug} />
+          <Experience />
+          <Consulting />
+          <Education />
+          <Certifications />
+          <Awards />
+          <CommunityLeadership />
+          <BeyondTheCode />
+        </main>
+      </FocusProvider>
       <Footer />
       <FloatingNav />
     </div>

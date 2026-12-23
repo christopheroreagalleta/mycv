@@ -1,0 +1,93 @@
+"use client";
+
+import React, { createContext, useContext, useEffect, useState } from "react";
+import {
+  type FocusSlug,
+  resolveFocusTrack,
+  getFocusSlugFromWindow,
+  isFocusExpandedFromWindow,
+} from "@/lib/focus-tracks";
+
+export type ActiveFocus = FocusSlug | "all" | null;
+
+type FocusContextValue = {
+  focus: ActiveFocus;
+  activeSlug: FocusSlug | null;
+  expanded: boolean;
+  selectFocus: (slug: FocusSlug) => void;
+  selectAll: () => void;
+};
+
+const FocusContext = createContext<FocusContextValue>({
+  focus: null,
+  activeSlug: null,
+  expanded: false,
+  selectFocus: () => {},
+  selectAll: () => {},
+});
+
+export function FocusProvider({
+  children,
+  initialFocus = null,
+  defaultExpanded = false,
+}: {
+  children: React.ReactNode;
+  initialFocus?: ActiveFocus;
+  defaultExpanded?: boolean;
+}) {
+  const [focus, setFocus] = useState<ActiveFocus>(initialFocus);
+  const [expanded, setExpanded] = useState<boolean>(
+    defaultExpanded || initialFocus !== null
+  );
+
+  useEffect(() => {
+    if (initialFocus !== null) return;
+    const fromUrl = getFocusSlugFromWindow();
+    if (fromUrl) {
+      setFocus(fromUrl);
+      setExpanded(true);
+      return;
+    }
+    if (isFocusExpandedFromWindow()) {
+      setFocus("all");
+      setExpanded(true);
+    }
+  }, [initialFocus]);
+
+  const updateUrl = (next: FocusSlug | "all") => {
+    if (typeof window === "undefined") return;
+    const path = window.location.pathname;
+    if (path.startsWith("/focus/")) {
+      window.history.replaceState(null, "", `/focus/${next}`);
+    } else {
+      window.history.replaceState(null, "", `/?focus=${next}`);
+    }
+  };
+
+  const selectFocus = (slug: FocusSlug) => {
+    setFocus(slug);
+    setExpanded(true);
+    updateUrl(slug);
+  };
+
+  const selectAll = () => {
+    setFocus("all");
+    setExpanded(true);
+    updateUrl("all");
+  };
+
+  const activeSlug: FocusSlug | null =
+    focus && focus !== "all" ? (resolveFocusTrack(focus)?.slug ?? null) : null;
+
+  return (
+    <FocusContext.Provider
+      value={{ focus, activeSlug, expanded, selectFocus, selectAll }}
+    >
+      {children}
+    </FocusContext.Provider>
+  );
+}
+
+export function useFocus() {
+  return useContext(FocusContext);
+}

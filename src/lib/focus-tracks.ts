@@ -3,6 +3,7 @@ export type FocusSlug = "ontology" | "agents" | "data" | "quant" | "consulting";
 export type FocusTrack = {
   slug: FocusSlug;
   label: string;
+  shortSubtitle: string;
   badgeTitle: string;
   tagline: string;
   projectKeywords: string[];
@@ -17,6 +18,7 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
   ontology: {
     slug: "ontology",
     label: "Ontology & Graphs",
+    shortSubtitle: "Digital Twins · Neo4j · Auditing",
     badgeTitle: "AI Architect · Ontology Engineering & Knowledge Graphs",
     tagline:
       "I design ontology-driven AI systems, epistemic Digital Twins, and neuro-symbolic governance that turn enterprise chaos into deterministic, auditable intelligence.",
@@ -42,6 +44,7 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
   agents: {
     slug: "agents",
     label: "AI Agents & MCP",
+    shortSubtitle: "FastMCP · Multi-LLM · Tooling",
     badgeTitle: "AI Architect · Agentic Systems & MCP Infrastructure",
     tagline:
       "I build production agentic systems, Model Context Protocol (MCP) servers, and tool-use harnesses with deterministic guardrails and multi-LLM orchestration.",
@@ -69,6 +72,7 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
   data: {
     slug: "data",
     label: "Data & MLOps",
+    shortSubtitle: "Medallion · 1,100+ Tests · Cloud",
     badgeTitle: "Lead Data & MLOps Engineer · Medallion & Zero-Defect Pipelines",
     tagline:
       "I architect Medallion pipelines, Databricks lakehouses, and strictly tested MLOps infrastructure backed by 1,100+ automated tests and Cloud Run deployment.",
@@ -94,6 +98,7 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
   quant: {
     slug: "quant",
     label: "Quant & Fintech",
+    shortSubtitle: "Markowitz · Monte Carlo · Risk",
     badgeTitle: "Quantitative Systems Architect · Portfolio & Risk Engines",
     tagline:
       "I engineer quantitative wealth platforms combining Markowitz optimization, Monte Carlo simulations, VaR/LTV risk engines, and deterministic financial math.",
@@ -118,6 +123,7 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
   consulting: {
     slug: "consulting",
     label: "AI Strategy",
+    shortSubtitle: "Governance · Academies · ROI",
     badgeTitle: "Enterprise AI Strategist · Governance & Capability Building",
     tagline:
       "I lead enterprise AI transformation for Fortune 500 organizations—combining zero-trust governance, technical academies, and measurable ROI.",

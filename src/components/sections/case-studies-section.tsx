@@ -1,12 +1,13 @@
 'use client';
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { PORTFOLIO_DATA } from "@/lib/data";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
+import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
+import { useFocus } from "@/lib/focus-context";
 import {
   Carousel,
   CarouselContent,
@@ -18,21 +19,15 @@ import Autoplay from "embla-carousel-autoplay";
 
 export function CaseStudiesSection({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { case_studies } = PORTFOLIO_DATA;
-  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
+  const { activeSlug } = useFocus();
   const [showAll, setShowAll] = useState(false);
   const plugin = useRef(
     Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true })
   );
 
-  useEffect(() => {
-    if (!initialFocus) {
-      setFocusSlug(getFocusSlugFromWindow());
-    }
-  }, [initialFocus]);
-
   if (!case_studies || case_studies.length === 0) return null;
 
-  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
+  const activeTrack = activeSlug ? resolveFocusTrack(activeSlug) : null;
   const visibleStudies =
     activeTrack && !showAll
       ? activeTrack.caseStudyIds

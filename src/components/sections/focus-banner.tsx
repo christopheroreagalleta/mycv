@@ -1,73 +1,101 @@
 "use client";
-import Link from "next/link";
-import { Sparkles, Layers } from "lucide-react";
-import { FOCUS_TRACKS, type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
-import { useEffect, useState } from "react";
+
+import { useState } from "react";
+import { Sparkles, Layers, Check, Link2 } from "lucide-react";
+import { FOCUS_TRACKS, type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
+import { useFocus } from "@/lib/focus-context";
 
 type FocusBannerProps = {
   initialFocus?: FocusSlug | "all" | null;
 };
 
 export function FocusBanner({ initialFocus = null }: FocusBannerProps) {
-  const [activeSlug, setActiveSlug] = useState<FocusSlug | "all" | null>(initialFocus);
+  const { focus, activeSlug, expanded, selectFocus, selectAll } = useFocus();
+  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (!initialFocus) {
-      const fromUrl = getFocusSlugFromWindow();
-      if (fromUrl) {
-        setActiveSlug(fromUrl);
-      } else if (typeof window !== "undefined") {
-        const params = new URLSearchParams(window.location.search);
-        const raw = (params.get("focus") || params.get("stack") || params.get("track") || "").trim().toLowerCase();
-        if (raw === "all") setActiveSlug("all");
-      }
-    }
-  }, [initialFocus]);
+  const effectiveFocus = focus ?? initialFocus;
+  const effectiveSlug = activeSlug ?? (initialFocus && initialFocus !== "all" ? initialFocus : null);
+  const activeTrack = effectiveSlug ? resolveFocusTrack(effectiveSlug) : null;
 
-  const activeTrack = activeSlug && activeSlug !== "all" ? resolveFocusTrack(activeSlug) : null;
+  if (!expanded && !initialFocus) {
+    return null;
+  }
+
+  const handleCopyShareLink = () => {
+    if (typeof window === "undefined") return;
+    const suffix = effectiveSlug ?? "all";
+    const shareUrl = `${window.location.origin}/focus/${suffix}`;
+    navigator.clipboard?.writeText(shareUrl).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
 
   return (
-    <section className="border-y border-border/50 bg-secondary/40 py-4">
+    <section
+      aria-label="Portfolio focus switcher"
+      className="sticky top-0 z-30 border-y border-white/10 bg-background/85 backdrop-blur-md py-3"
+    >
       <div className="container flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-          <Sparkles className="h-3.5 w-3.5 text-primary" />
+        <div className="flex items-center gap-2 text-xs font-medium text-slate-300">
+          <Sparkles className="h-3.5 w-3.5 text-primary shrink-0" />
           <span>
             {activeTrack
-              ? `Tailored view: ${activeTrack.label}`
-              : activeSlug === "all"
-                ? "Viewing: Complete Portfolio (All)"
-                : "Choose a focus to explore (or Conoce más):"}
+              ? `Tailored: ${activeTrack.label}`
+              : effectiveFocus === "all"
+                ? "Complete Portfolio (All)"
+                : "Select a focus:"}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5">
           {Object.values(FOCUS_TRACKS).map((track) => {
-            const isActive = activeSlug === track.slug;
+            const isActive = effectiveSlug === track.slug;
             return (
-              <Link
+              <button
                 key={track.slug}
-                href={`/focus/${track.slug}`}
-                className={`rounded-full px-3 py-1 text-xs font-medium transition-colors border ${
+                type="button"
+                onClick={() => selectFocus(track.slug)}
+                className={`rounded-full px-3 py-1 text-xs font-medium transition-all border cursor-pointer ${
                   isActive
-                    ? "bg-primary text-primary-foreground border-primary"
-                    : "bg-background/60 text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+                    ? "bg-primary text-primary-foreground border-primary shadow-sm shadow-primary/20"
+                    : "bg-secondary/50 text-muted-foreground border-white/10 hover:border-primary/50 hover:text-foreground"
                 }`}
               >
                 {track.label}
-              </Link>
+              </button>
             );
           })}
-          <Link
-            href="/focus/all"
-            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition-colors border ${
-              activeSlug === "all"
-                ? "bg-primary text-primary-foreground border-primary"
-                : "bg-background/60 text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+          <button
+            type="button"
+            onClick={() => selectAll()}
+            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition-all border cursor-pointer ${
+              effectiveFocus === "all"
+                ? "bg-primary text-primary-foreground border-primary shadow-sm shadow-primary/20"
+                : "bg-secondary/50 text-muted-foreground border-white/10 hover:border-primary/50 hover:text-foreground"
             }`}
           >
             <Layers className="h-3 w-3" />
-            Conoce más (All)
-          </Link>
+            All
+          </button>
+          <button
+            type="button"
+            onClick={handleCopyShareLink}
+            title="Copy shareable link for this view"
+            className="ml-1 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium text-muted-foreground border border-white/10 bg-background/60 hover:border-primary/40 hover:text-foreground transition-colors cursor-pointer"
+          >
+            {copied ? (
+              <>
+                <Check className="h-3 w-3 text-emerald-400" />
+                <span className="text-emerald-400">Copied</span>
+              </>
+            ) : (
+              <>
+                <Link2 className="h-3 w-3" />
+                <span className="hidden sm:inline">Share</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
     </section>

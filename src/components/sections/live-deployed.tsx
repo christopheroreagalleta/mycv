@@ -1,11 +1,12 @@
 'use client';
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { ExternalLink, Rocket, CreditCard, Globe, LayoutDashboard } from "lucide-react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
+import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
+import { useFocus } from "@/lib/focus-context";
 
 type DeployedItem = {
   id: string;
@@ -72,16 +73,10 @@ const DEPLOYED_PRODUCTS: DeployedItem[] = [
 ];
 
 export function LiveDeployedSection({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
-  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
+  const { activeSlug } = useFocus();
   const [showAll, setShowAll] = useState(false);
 
-  useEffect(() => {
-    if (!initialFocus) {
-      setFocusSlug(getFocusSlugFromWindow());
-    }
-  }, [initialFocus]);
-
-  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
+  const activeTrack = activeSlug ? resolveFocusTrack(activeSlug) : null;
   const visibleProducts =
     activeTrack && !showAll
       ? activeTrack.liveProductIds
