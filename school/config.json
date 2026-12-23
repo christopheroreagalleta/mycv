@@ -2,25 +2,15 @@
   "colecciones": [
     {
       "id": "philosophy",
-      "titulo": "Philosophy & Principles",
+      "titulo": "Philosophy & Guide",
       "color": "#60a5fa"
     },
     {
       "id": "cases",
       "titulo": "Case Studies",
       "color": "#34d399"
-    },
-    {
-      "id": "projects",
-      "titulo": "All Projects · Case Notes",
-      "color": "#f59e0b"
-    },
-    {
-      "id": "methodology",
-      "titulo": "Reader, MCP & Skills",
-      "color": "#a78bfa"
     }
   ],
-  "decisiones": "cases",
+  "decisiones": "philosophy",
   "fuentes_host_root": ""
 }

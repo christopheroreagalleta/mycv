@@ -1,254 +1,42 @@
 {
   "tasks": [
     {
-      "file": "01_deterministic-ontology-engine.md",
-      "title": "Case Study 5: Deterministic Ontology Engine & Medallion Pipeline",
-      "total": 2,
-      "resolved": 0,
-      "open": 2,
-      "next": {
-        "name": "shadow-graph-quarantine",
-        "path": [
-          "shadow-graph-quarantine"
-        ],
-        "title": "**Decision / Study Question:** Should malformed entities block the Medallion pipeline or route to a quarantine subgraph for async human review?",
-        "line": 255
-      },
-      "tree": [
-        {
-          "name": "shadow-graph-quarantine",
-          "title": "**Decision / Study Question:** Should malformed entities block the Medallion pipeline or route to a quarantine subgraph for async human review?",
-          "text": [
-            "**Decision / Study Question:** Should malformed entities block the Medallion pipeline or route to a quarantine subgraph for async human review?"
-          ],
-          "status": "listo",
-          "resolved": false,
-          "resolution": null,
-          "line": 255,
-          "inconsistent": false,
-          "derived": false,
-          "children": []
-        },
-        {
-          "name": "local-inference-threshold",
-          "title": "**Decision / Study Question:** At what confidence score does a local deterministic rule escalate to an LLM audit pass?",
-          "text": [
-            "**Decision / Study Question:** At what confidence score does a local deterministic rule escalate to an LLM audit pass?"
-          ],
-          "status": "listo",
-          "resolved": false,
-          "resolution": null,
-          "line": 259,
-          "inconsistent": false,
-          "derived": false,
-          "children": []
-        }
-      ],
-      "errors": [
-        "linea 251: <resuelto> fuera de un tema"
-      ]
-    },
-    {
-      "file": "02_automated-ai-risk-auditing.md",
-      "title": "Case Study 4: Automated AI Risk Auditing & Compliance Gateway — From High-Dimensional Interception to Neuro-Symbolic Governance",
-      "total": 2,
-      "resolved": 0,
-      "open": 2,
-      "next": {
-        "name": "latency-vs-depth",
-        "path": [
-          "latency-vs-depth"
-        ],
-        "title": "**Decision / Study Question:** Should pre-execution embedding interception run synchronously on every prompt (<15ms budget) or sample non-critical routes?",
-        "line": 178
-      },
-      "tree": [
-        {
-          "name": "latency-vs-depth",
-          "title": "**Decision / Study Question:** Should pre-execution embedding interception run synchronously on every prompt (<15ms budget) or sample non-critical routes?",
-          "text": [
-            "**Decision / Study Question:** Should pre-execution embedding interception run synchronously on every prompt (<15ms budget) or sample non-critical routes?"
-          ],
-          "status": "listo",
-          "resolved": false,
-          "resolution": null,
-          "line": 178,
-          "inconsistent": false,
-          "derived": false,
-          "children": []
-        },
-        {
-          "name": "remapping-drift-window",
-          "title": "**Decision / Study Question:** How often should localized matrix remapping weights be re-calibrated against the enterprise knowledge graph?",
-          "text": [
-            "**Decision / Study Question:** How often should localized matrix remapping weights be re-calibrated against the enterprise knowledge graph?"
-          ],
-          "status": "listo",
-          "resolved": false,
-          "resolution": null,
-          "line": 182,
-          "inconsistent": false,
-          "derived": false,
-          "children": []
-        }
-      ],
-      "errors": [
-        "linea 174: <resuelto> fuera de un tema"
-      ]
-    },
-    {
-      "file": "03_epc-knowledge-graph.md",
-      "title": "Case Study 1: Enterprise Knowledge Graph Platform for Complex Engineering (EPC) Data",
-      "total": 2,
-      "resolved": 0,
-      "open": 2,
-      "next": {
-        "name": "multi-store-sync",
-        "path": [
-          "multi-store-sync"
-        ],
-        "title": "**Decision / Study Question:** When engineering specs update in Neo4j, should downstream RDF/OWL2 exports regenerate incrementally or via versioned snapshots?",
-        "line": 378
-      },
-      "tree": [
-        {
-          "name": "multi-store-sync",
-          "title": "**Decision / Study Question:** When engineering specs update in Neo4j, should downstream RDF/OWL2 exports regenerate incrementally or via versioned snapshots?",
-          "text": [
-            "**Decision / Study Question:** When engineering specs update in Neo4j, should downstream RDF/OWL2 exports regenerate incrementally or via versioned snapshots?"
-          ],
-          "status": "listo",
-          "resolved": false,
-          "resolution": null,
-          "line": 378,
-          "inconsistent": false,
-          "derived": false,
-          "children": []
-        },
-        {
-          "name": "mcp-tool-granularity",
-          "title": "**Decision / Study Question:** Should validation agents expose coarse-grained audit tools or atomic node/edge verification primitives?",
-          "text": [
-            "**Decision / Study Question:** Should validation agents expose coarse-grained audit tools or atomic node/edge verification primitives?"
-          ],
-          "status": "listo",
-          "resolved": false,
-          "resolution": null,
-          "line": 382,
-          "inconsistent": false,
-          "derived": false,
-          "children": []
-        }
-      ],
-      "errors": [
-        "linea 374: <resuelto> fuera de un tema"
-      ]
-    },
-    {
-      "file": "04_autonomous-ontology.md",
-      "title": "Case Study 2: Reusable Autonomous Ontology Creation Framework",
+      "file": "01_Start_Here.md",
+      "title": "Start Here — School of Thought (Live Reader Demo)",
       "total": 1,
       "resolved": 0,
       "open": 1,
       "next": {
-        "name": "cardinality-conflict",
+        "name": "example-open-question",
         "path": [
-          "cardinality-conflict"
+          "example-open-question"
         ],
-        "title": "**Decision / Study Question:** How should autonomous constraint discovery resolve conflicting 1:N vs N:M signals across two legacy source tables?",
-        "line": 326
+        "title": "**Example Open Question:** In your own architecture, which workflow relies on prompt engineering today that should instead be locked behind a deterministic rule or test suite?",
+        "line": 28
       },
       "tree": [
         {
-          "name": "cardinality-conflict",
-          "title": "**Decision / Study Question:** How should autonomous constraint discovery resolve conflicting 1:N vs N:M signals across two legacy source tables?",
+          "name": "example-open-question",
+          "title": "**Example Open Question:** In your own architecture, which workflow relies on prompt engineering today that should instead be locked behind a deterministic rule or test suite?",
           "text": [
-            "**Decision / Study Question:** How should autonomous constraint discovery resolve conflicting 1:N vs N:M signals across two legacy source tables?"
+            "**Example Open Question:** In your own architecture, which workflow relies on prompt engineering today that should instead be locked behind a deterministic rule or test suite?"
           ],
           "status": "listo",
           "resolved": false,
           "resolution": null,
-          "line": 326,
+          "line": 28,
           "inconsistent": false,
           "derived": false,
           "children": []
         }
       ],
       "errors": [
-        "linea 322: <resuelto> fuera de un tema"
-      ]
-    },
-    {
-      "file": "05_enterprise-ai-capability.md",
-      "title": "Case Study 3: Enterprise AI Capability Scaling & Inclusive Academy Design",
-      "total": 1,
-      "resolved": 0,
-      "open": 1,
-      "next": {
-        "name": "academy-track-split",
-        "path": [
-          "academy-track-split"
-        ],
-        "title": "**Decision / Study Question:** How should the 6-week onboarding curriculum adapt pacing between neurodivergent technical leads and non-technical product owners?",
-        "line": 309
-      },
-      "tree": [
-        {
-          "name": "academy-track-split",
-          "title": "**Decision / Study Question:** How should the 6-week onboarding curriculum adapt pacing between neurodivergent technical leads and non-technical product owners?",
-          "text": [
-            "**Decision / Study Question:** How should the 6-week onboarding curriculum adapt pacing between neurodivergent technical leads and non-technical product owners?"
-          ],
-          "status": "listo",
-          "resolved": false,
-          "resolution": null,
-          "line": 309,
-          "inconsistent": false,
-          "derived": false,
-          "children": []
-        }
-      ],
-      "errors": [
-        "linea 305: <resuelto> fuera de un tema"
-      ]
-    },
-    {
-      "file": "06_retrospective-data-auditing.md",
-      "title": "Case Study 6: Statistical Governance & Production Data Auditing",
-      "total": 1,
-      "resolved": 0,
-      "open": 1,
-      "next": {
-        "name": "refutation-control-gate",
-        "path": [
-          "refutation-control-gate"
-        ],
-        "title": "**Decision / Study Question:** Should paired multiplatform refutation tests be mandatory CI gates before any executive metric is published?",
-        "line": 109
-      },
-      "tree": [
-        {
-          "name": "refutation-control-gate",
-          "title": "**Decision / Study Question:** Should paired multiplatform refutation tests be mandatory CI gates before any executive metric is published?",
-          "text": [
-            "**Decision / Study Question:** Should paired multiplatform refutation tests be mandatory CI gates before any executive metric is published?"
-          ],
-          "status": "listo",
-          "resolved": false,
-          "resolution": null,
-          "line": 109,
-          "inconsistent": false,
-          "derived": false,
-          "children": []
-        }
-      ],
-      "errors": [
-        "linea 105: <resuelto> fuera de un tema"
+        "linea 24: <resuelto> fuera de un tema"
       ]
     }
   ],
   "totals": {
-    "tasks": 6,
-    "open": 9
+    "tasks": 1,
+    "open": 1
   }
 }
