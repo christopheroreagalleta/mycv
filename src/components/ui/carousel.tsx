@@ -252,6 +252,97 @@ const CarouselNext = React.forwardRef<
 })
 CarouselNext.displayName = "CarouselNext"
 
+const CarouselIndicators = ({ className }: { className?: string }) => {
+  const { api, scrollPrev, scrollNext, canScrollPrev, canScrollNext } = useCarousel()
+  const [selectedIndex, setSelectedIndex] = React.useState(0)
+  const [snapCount, setSnapCount] = React.useState(0)
+  const [justLooped, setJustLooped] = React.useState(false)
+  const prevIndexRef = React.useRef(0)
+
+  React.useEffect(() => {
+    if (!api) return
+
+    const sync = () => {
+      const snaps = api.scrollSnapList().length
+      const next = api.selectedScrollSnap()
+      setSnapCount(snaps)
+      if (snaps > 1 && prevIndexRef.current === snaps - 1 && next === 0) {
+        setJustLooped(true)
+        setTimeout(() => setJustLooped(false), 1800)
+      }
+      prevIndexRef.current = next
+      setSelectedIndex(next)
+    }
+
+    sync()
+    api.on("reInit", sync)
+    api.on("select", sync)
+    return () => {
+      api.off("reInit", sync)
+      api.off("select", sync)
+    }
+  }, [api])
+
+  if (snapCount <= 1) return null
+
+  return (
+    <div className={cn("mt-5 flex items-center justify-center gap-3", className)}>
+      <button
+        type="button"
+        onClick={scrollPrev}
+        disabled={!canScrollPrev}
+        aria-label="Previous slide"
+        className="md:hidden inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-background/60 text-muted-foreground hover:text-foreground disabled:opacity-40 cursor-pointer"
+      >
+        <ArrowLeft className="h-3.5 w-3.5" />
+      </button>
+
+      <div className="flex items-center gap-1.5" role="tablist" aria-label="Carousel pagination">
+        {Array.from({ length: snapCount }).map((_, idx) => {
+          const isActive = idx === selectedIndex
+          return (
+            <button
+              key={idx}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              aria-label={`Slide ${idx + 1} of ${snapCount}`}
+              onClick={() => api?.scrollTo(idx)}
+              className={cn(
+                "h-2 rounded-full transition-all duration-200 cursor-pointer",
+                isActive
+                  ? "w-6 bg-primary"
+                  : "w-2 bg-muted-foreground/30 hover:bg-primary/60"
+              )}
+            />
+          )
+        })}
+      </div>
+
+      <span className="text-[11px] font-mono text-muted-foreground tabular-nums">
+        {selectedIndex + 1}/{snapCount}
+      </span>
+
+      {justLooped && (
+        <span className="rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-medium text-primary">
+          ↺ Restarted
+        </span>
+      )}
+
+      <button
+        type="button"
+        onClick={scrollNext}
+        disabled={!canScrollNext}
+        aria-label="Next slide"
+        className="md:hidden inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-background/60 text-muted-foreground hover:text-foreground disabled:opacity-40 cursor-pointer"
+      >
+        <ArrowRight className="h-3.5 w-3.5" />
+      </button>
+    </div>
+  )
+}
+CarouselIndicators.displayName = "CarouselIndicators"
+
 export {
   type CarouselApi,
   Carousel,
@@ -259,4 +350,5 @@ export {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+  CarouselIndicators,
 }

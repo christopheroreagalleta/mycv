@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, CarouselIndicators } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
 interface MediumPost {
@@ -77,8 +77,9 @@ const MediumPosts: React.FC<MediumPostsProps> = ({ posts }) => {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselPrevious className="hidden md:inline-flex" />
+          <CarouselNext className="hidden md:inline-flex" />
+          <CarouselIndicators />
         </Carousel>
         <div className="text-center mt-8">
           <a href="https://medium.com/@christopheroreagalleta" target="_blank" rel="noopener noreferrer">

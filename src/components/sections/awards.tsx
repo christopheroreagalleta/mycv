@@ -5,7 +5,7 @@ import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, CarouselIndicators } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
 export function Awards() {
@@ -54,10 +54,11 @@ export function Awards() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
+          <CarouselPrevious className="hidden md:inline-flex" />
           <CarouselNext
-            className="focus:bg-primary/90 hover:bg-primary/90 text-primary-foreground"
+            className="hidden md:inline-flex focus:bg-primary/90 hover:bg-primary/90 text-primary-foreground"
           />
+          <CarouselIndicators />
         </Carousel>
       </div>
     </section>
