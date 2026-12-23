@@ -66,7 +66,7 @@ export function FloatingNav() {
     performScroll(id);
   };
 
-  if (!isMounted) {
+  if (!isMounted || !expanded) {
     return null;
   }
 
