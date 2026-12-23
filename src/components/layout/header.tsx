@@ -11,7 +11,20 @@ import { useFocus } from "@/lib/focus-context";
 
 export function Header() {
   const { profile } = PORTFOLIO_DATA;
-  const { resetFocus } = useFocus();
+  const { expanded, selectAll, resetFocus } = useFocus();
+
+  const handleSectionLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (!expanded && id !== "hero") {
+      e.preventDefault();
+      selectAll();
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }, 100);
+    }
+  };
 
   const socials = [
     {
@@ -55,6 +68,7 @@ export function Header() {
               <Link
                 key={section.id}
                 href={`#${section.id}`}
+                onClick={(e) => handleSectionLinkClick(e, section.id)}
                 className="hover:text-primary transition-colors"
               >
                 {section.label}

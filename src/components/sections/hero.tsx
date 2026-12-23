@@ -14,7 +14,18 @@ import { useFocus } from "@/lib/focus-context";
 export function Hero({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { profile, executive_summary, technical_arsenal } = PORTFOLIO_DATA;
   const [showAllSkills, setShowAllSkills] = useState(false);
-  const { activeSlug } = useFocus();
+  const { activeSlug, expanded, selectAll } = useFocus();
+
+  const handleViewCaseStudies = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!expanded) {
+      e.preventDefault();
+      selectAll();
+      setTimeout(() => {
+        const el = document.getElementById("case-studies");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
+    }
+  };
 
   const activeTrack = activeSlug ? resolveFocusTrack(activeSlug) : null;
 
@@ -82,7 +93,11 @@ export function Hero({ initialFocus = null }: { initialFocus?: FocusSlug | null 
                 <FileText className="mr-2 h-4 w-4"/> Download CV
               </a>
             )}
-            <a href="#case-studies" className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "rounded-xl px-6 text-slate-200 hover:text-primary")}>
+            <a
+              href="#case-studies"
+              onClick={handleViewCaseStudies}
+              className={cn(buttonVariants({ size: "lg", variant: "ghost" }), "rounded-xl px-6 text-slate-200 hover:text-primary")}
+            >
               View Case Studies
             </a>
           </div>

@@ -53,6 +53,20 @@ export function FocusProvider({
     if (isFocusExpandedFromWindow()) {
       setFocus("all");
       setExpanded(true);
+      return;
+    }
+    if (typeof window !== "undefined" && window.location.hash) {
+      const hashId = window.location.hash.replace(/^#/, "");
+      if (hashId && hashId !== "hero" && hashId !== "focus-selector") {
+        setFocus("all");
+        setExpanded(true);
+        setTimeout(() => {
+          const el = document.getElementById(hashId);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }, 120);
+      }
     }
   }, [initialFocus]);
 
