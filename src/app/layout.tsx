@@ -76,6 +76,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-5FQTSLCW');`}
         </Script>
         {/* End Google Tag Manager */}
+        {/* Google Analytics 4 */}
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-DV2M2H4CG3"
+          strategy="afterInteractive"
+        />
+        <Script id="ga4" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-DV2M2H4CG3');`}
+        </Script>
+        {/* End Google Analytics 4 */}
       </head>
       <body className="font-body antialiased">
         {/* Google Tag Manager (noscript) */}
