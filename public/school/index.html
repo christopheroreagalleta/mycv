@@ -442,6 +442,7 @@ function trackSchoolEvent(event, params) {
 <div id="app" class="sidebar-collapsed">
   <header>
     <a href="/" class="sidebarbtn" style="text-decoration:none;">← CV</a>
+    <a href="/book" id="btn-book-link" class="sidebarbtn" style="text-decoration:none;" title="Upcoming Book: Teoría de la Agencia Digital">📖 Book</a>
     <button class="sidebarbtn" id="btn-toggle-sidebar" aria-expanded="false">☰ Index</button>
     <button class="sidebarbtn" id="btn-dashboard" style="display:none;" title="Dashboard de dominio">📊 Dominio</button>
     <button class="sidebarbtn" id="btn-decisiones" title="Open Architecture Decisions & Study Questions across all Case Studies">🧭 Decisions</button>
@@ -2417,6 +2418,7 @@ document.addEventListener("click", function (e) {
   else if (t.id === "btn-mobile-qr") trackSchoolEvent("school_mobile_qr_open");
   else if (t.id === "btn-lang") trackSchoolEvent("school_lang_switch", { lang: document.documentElement.lang });
   else if (t.id === "btn-download-app") trackSchoolEvent("school_download_cta");
+  else if (t.id === "btn-book-link") trackSchoolEvent("school_book_click");
   else if (t.dataset && t.dataset.file) trackSchoolEvent("school_doc_open", { doc_name: t.dataset.file, doc_category: t.dataset.category || "" });
 });
 </script>
