@@ -32,7 +32,7 @@ const DEPLOYED_PRODUCTS: DeployedItem[] = [
   },
   {
     id: "gamedeck-hub",
-    name: "GameDeck Hub & NFC Cards",
+    name: "MyGameDeck & NFC Cards",
     badge: "Phygital Product · Live",
     isCommercial: true,
     description:

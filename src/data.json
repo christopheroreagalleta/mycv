@@ -1100,7 +1100,7 @@
       },
       {
         "id": "gamedeck-hub",
-        "title": "GameDeck Hub & Medallion Gaming Telemetry",
+        "title": "MyGameDeck & Medallion Gaming Telemetry",
         "year": 2026,
         "category": "Phygital Apps & Data Engineering",
         "description": "Turned my Xbox game library into a collectible NFC-powered physical catalog while building a complete gaming telemetry platform to analyze player behavior across 14 years of gameplay.",
