@@ -7,6 +7,7 @@ import {
   getFocusSlugFromWindow,
   isFocusExpandedFromWindow,
 } from "@/lib/focus-tracks";
+import { trackEvent } from "@/lib/privacy-consent";
 
 export type ActiveFocus = FocusSlug | "all" | null;
 
@@ -84,17 +85,20 @@ export function FocusProvider({
     setFocus(slug);
     setExpanded(true);
     updateUrl(slug);
+    trackEvent("focus_select", { focus_track: slug });
   };
 
   const selectAll = () => {
     setFocus("all");
     setExpanded(true);
     updateUrl("all");
+    trackEvent("focus_select", { focus_track: "all" });
   };
 
   const resetFocus = () => {
     setFocus(null);
     setExpanded(false);
+    trackEvent("focus_reset");
     if (typeof window !== "undefined") {
       if (window.location.pathname === "/") {
         window.history.replaceState(null, "", "/");

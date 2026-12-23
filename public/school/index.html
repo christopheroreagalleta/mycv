@@ -12,6 +12,27 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="favicon.svg">
 <link rel="manifest" href="manifest.json">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+var storedConsent = null;
+try { storedConsent = localStorage.getItem('cv_privacy_consent_v1'); } catch (e) {}
+gtag('consent', 'default', {
+  analytics_storage: storedConsent === 'denied' ? 'denied' : 'granted',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied'
+});
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5FQTSLCW');
+function trackSchoolEvent(event, params) {
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(Object.assign({ event: event }, params || {}));
+}
+</script>
 <script src="vendor/mermaid.min.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="breaks.js"></script>
@@ -417,6 +438,7 @@
 </style>
 </head>
 <body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5FQTSLCW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div id="app" class="sidebar-collapsed">
   <header>
     <a href="/" class="sidebarbtn" style="text-decoration:none;">← CV</a>
@@ -2385,5 +2407,18 @@ docker compose up -d --build  # http://localhost:8001/mcp</pre>
     <p class="qr-ios-hint" id="mobile-qr-ios-hint"></p>
   </div>
 </div>
+<script>
+document.addEventListener("click", function (e) {
+  var t = e.target && e.target.closest ? e.target.closest("button, a") : null;
+  if (!t) return;
+  if (t.id === "btn-play") trackSchoolEvent("school_audio_play");
+  else if (t.id === "btn-decisiones") trackSchoolEvent("school_decisions_open");
+  else if (t.id === "btn-byt-chat") trackSchoolEvent("school_byt_open");
+  else if (t.id === "btn-mobile-qr") trackSchoolEvent("school_mobile_qr_open");
+  else if (t.id === "btn-lang") trackSchoolEvent("school_lang_switch", { lang: document.documentElement.lang });
+  else if (t.id === "btn-download-app") trackSchoolEvent("school_download_cta");
+  else if (t.dataset && t.dataset.file) trackSchoolEvent("school_doc_open", { doc_name: t.dataset.file, doc_category: t.dataset.category || "" });
+});
+</script>
 </body>
 </html>

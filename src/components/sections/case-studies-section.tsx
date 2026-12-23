@@ -8,6 +8,7 @@ import { ArrowRight, Zap, ShieldCheck, BookOpen } from "lucide-react";
 import Link from "next/link";
 import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
 import { useFocus } from "@/lib/focus-context";
+import { trackEvent } from "@/lib/privacy-consent";
 import {
   Carousel,
   CarouselContent,
@@ -51,7 +52,7 @@ export function CaseStudiesSection({ initialFocus = null }: { initialFocus?: Foc
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
             <Button asChild size="sm" variant="secondary" className="rounded-full text-xs gap-1.5">
-              <a href="/school/">
+              <a href="/school/" onClick={() => trackEvent("school_open", { source: "case_studies_section" })}>
                 <BookOpen className="h-3.5 w-3.5 text-primary" />
                 Study Philosophy &amp; Case Studies in Comfort Reader
               </a>
@@ -61,7 +62,10 @@ export function CaseStudiesSection({ initialFocus = null }: { initialFocus?: Foc
                 type="button"
                 size="sm"
                 variant="outline"
-                onClick={() => setShowAll((prev) => !prev)}
+                onClick={() => {
+                  trackEvent("case_studies_toggle", { show_all: !showAll, track: activeTrack.slug });
+                  setShowAll((prev) => !prev);
+                }}
                 className="rounded-full text-xs"
               >
                 {showAll ? `Filter: ${activeTrack.label}` : `Show all (${case_studies.length})`}
@@ -118,7 +122,11 @@ export function CaseStudiesSection({ initialFocus = null }: { initialFocus?: Foc
                     </CardContent>
                     
                     <CardFooter className="relative z-10 mt-auto">
-                      <Link href={`/case-studies/${study.slug}`} className="w-full">
+                      <Link
+                        href={`/case-studies/${study.slug}`}
+                        onClick={() => trackEvent("case_study_open", { case_study_slug: study.slug, case_study_title: study.title })}
+                        className="w-full"
+                      >
                         <Button variant="outline" className="w-full group/btn hover:bg-primary hover:text-primary-foreground transition-all">
                           Read Deep Dive <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
                         </Button>

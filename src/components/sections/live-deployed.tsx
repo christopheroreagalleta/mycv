@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
 import { useFocus } from "@/lib/focus-context";
+import { trackEvent } from "@/lib/privacy-consent";
 import { PORTFOLIO_DATA } from "@/lib/data";
 import type { LiveDeployedProduct } from "@/lib/types";
 import {
@@ -114,14 +115,24 @@ export function LiveDeployedSection({ initialFocus = null }: { initialFocus?: Fo
 
                     <CardFooter className="mt-auto flex flex-wrap gap-3 pt-2">
                       <Button asChild size="sm" className="gap-2">
-                        <a href={item.primaryUrl} target="_blank" rel="noopener noreferrer">
+                        <a
+                          href={item.primaryUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => trackEvent("live_product_click", { product: item.title, link_type: "primary", url: item.primaryUrl })}
+                        >
                           {item.primaryLabel}
                           <ExternalLink className="h-3.5 w-3.5" />
                         </a>
                       </Button>
                       {item.secondaryUrl && item.secondaryLabel && (
                         <Button asChild size="sm" variant="outline" className="gap-2">
-                          <a href={item.secondaryUrl} target="_blank" rel="noopener noreferrer">
+                          <a
+                            href={item.secondaryUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => trackEvent("live_product_click", { product: item.title, link_type: "secondary", url: item.secondaryUrl })}
+                          >
                             <LayoutDashboard className="h-3.5 w-3.5" />
                             {item.secondaryLabel}
                           </a>

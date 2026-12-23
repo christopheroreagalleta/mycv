@@ -5,6 +5,7 @@ import { Card, CardHeader, CardTitle, CardFooter, CardDescription } from "@/comp
 import { Badge } from "@/components/ui/badge";
 import { getIcon } from "@/lib/utils";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { trackEvent } from "@/lib/privacy-consent";
 import { PlayCircle } from "lucide-react";
 
 type ProjectCardProps = {
@@ -33,7 +34,11 @@ export function ProjectCard({ project }: ProjectCardProps) {
     : (project.src || getFallbackProjectImage(project.imageId));
 
   return (
-    <Link href={`/projects/${project.slug}`} className="group block h-full">
+    <Link
+      href={`/projects/${project.slug}`}
+      onClick={() => trackEvent("project_open", { project_slug: project.slug, project_title: project.title })}
+      className="group block h-full"
+    >
       <Card className="flex h-full flex-col overflow-hidden border-white/10 bg-card/80 transition-all duration-300 ease-in-out hover:border-primary/40 hover:shadow-lg hover:shadow-primary/15 hover:-translate-y-1">
         <div className="relative aspect-video overflow-hidden bg-secondary/40">
           <Image

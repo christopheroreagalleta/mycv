@@ -39,4 +39,15 @@ export function applyPrivacyConsent(choice: ConsentChoice): void {
     ad_user_data: "denied",
     ad_personalization: "denied",
   });
+  trackEvent("privacy_consent_update", { consent_choice: choice });
+}
+
+export function trackEvent(
+  event: string,
+  params?: Record<string, unknown>
+): void {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event, ...(params ?? {}) });
 }
