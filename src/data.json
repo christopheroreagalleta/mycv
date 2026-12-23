@@ -823,14 +823,14 @@
         "title": "Wrapper Learning | Persistent Memory & MCP Reader",
         "year": 2026,
         "category": "Agentic Infrastructure & Developer Tools",
-        "description": "Built an agnostic, containerized personal knowledge engine that separates code from user data—exposing a live web reader with Mermaid diagrams and text-to-speech alongside a Streamable HTTP MCP server for AI agents.",
+        "description": "Built an agnostic, containerized personal knowledge engine that separates code from user data—exposing a comfort-focused web reader (focus mode, reading ruler, sepia/carbon themes, 20-20-20 breaks, Mermaid diagrams, local collection images, and word-by-word TTS highlighting) alongside a Streamable HTTP MCP server for AI agents.",
         "tech_stack": [
           "Python",
           "MCP (Model Context Protocol)",
           "Docker Compose",
           "Flask",
+          "Comfort Reader & TTS",
           "Mermaid.js",
-          "Web Speech API",
           "Zero-PII Architecture"
         ],
         "links": [
@@ -839,7 +839,7 @@
             "url": "https://github.com/christopheroreagalleta/wrapper_learning"
           }
         ],
-        "business_impact": "Enables persistent, air-gapped memory, reusable agent skills, and live source inspection across AI coding assistants without vendor lock-in or data leakage."
+        "business_impact": "Enables persistent, air-gapped memory, low-cognitive-load technical reading, reusable agent skills, and live source inspection across AI coding assistants without vendor lock-in or data leakage."
       },
       {
         "id": "mcp-client-latam",
