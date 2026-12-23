@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Toaster } from "@/components/ui/toaster";
+import { CookieBanner } from "@/components/layout/cookie-banner";
 import { PORTFOLIO_DATA } from "@/lib/data";
 import "./globals.css";
 import Script from "next/script";
@@ -84,6 +85,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <Script id="ga4" strategy="afterInteractive">
           {`window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+var storedConsent = null;
+try { storedConsent = localStorage.getItem('cv_privacy_consent_v1'); } catch (e) {}
+gtag('consent', 'default', {
+  analytics_storage: storedConsent === 'denied' ? 'denied' : 'granted',
+  ad_storage: 'denied',
+  ad_user_data: 'denied',
+  ad_personalization: 'denied'
+});
 gtag('js', new Date());
 gtag('config', 'G-DV2M2H4CG3');`}
         </Script>
@@ -101,6 +110,7 @@ gtag('config', 'G-DV2M2H4CG3');`}
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         {children}
+        <CookieBanner />
         <Toaster />
       </body>
     </html>
