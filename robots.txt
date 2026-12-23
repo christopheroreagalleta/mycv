@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://christopheroreagalleta.github.io/mycv/sitemap.xml
+Sitemap: https://christopheroreagalleta.is-a.dev/sitemap.xml
