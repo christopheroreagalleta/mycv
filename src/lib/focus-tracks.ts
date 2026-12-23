@@ -24,7 +24,7 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
       "I design ontology-driven AI systems, epistemic Digital Twins, and neuro-symbolic governance that turn enterprise chaos into deterministic, auditable intelligence.",
     projectKeywords: ["ontology", "knowledge", "graph", "semantic", "auditing", "el lector", "compliance"],
     preferredFilter: "Enterprise AI",
-    liveProductIds: ["consultor-ia", "lau-quant-engine"],
+    liveProductIds: ["lau-quant-engine"],
     caseStudyIds: ["deterministic-ontology-engine", "epc-knowledge-graph", "autonomous-ontology"],
     featuredProjectIds: [
       "ontology-creator",
@@ -50,7 +50,7 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
       "I build production agentic systems, Model Context Protocol (MCP) servers, and tool-use harnesses with deterministic guardrails and multi-LLM orchestration.",
     projectKeywords: ["mcp", "agent", "agentic", "llm", "gemini", "claude", "wrapper", "latam"],
     preferredFilter: "MCP & Agents",
-    liveProductIds: ["lau-quant-engine", "consultor-ia"],
+    liveProductIds: ["lau-quant-engine"],
     caseStudyIds: ["automated-ai-risk-auditing", "autonomous-ontology", "deterministic-ontology-engine"],
     featuredProjectIds: [
       "ontology-creator",
@@ -129,7 +129,7 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
       "I lead enterprise AI transformation for Fortune 500 organizations—combining zero-trust governance, technical academies, and measurable ROI.",
     projectKeywords: ["enterprise", "consulting", "legal", "strategy", "governance", "academy", "blend"],
     preferredFilter: "Enterprise AI",
-    liveProductIds: ["consultor-ia", "lau-quant-engine"],
+    liveProductIds: ["lau-quant-engine", "gamedeck-hub"],
     caseStudyIds: ["enterprise-ai-capability", "automated-ai-risk-auditing", "epc-knowledge-graph"],
     featuredProjectIds: [
       "consultor-ia-core",

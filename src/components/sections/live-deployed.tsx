@@ -49,18 +49,6 @@ const DEPLOYED_PRODUCTS: DeployedItem[] = [
     tags: ["PWA", "NTAG215 NFC", "Medallion Pipeline"],
   },
   {
-    id: "consultor-ia",
-    name: "Consultor-IA Platform",
-    badge: "Consulting & AI · Live",
-    description:
-      "Enterprise AI strategy, ontology architecture, and applied GenAI initiatives portal for organizations across Latin America.",
-    primaryLabel: "Visit Site",
-    primaryUrl: "https://consultor-ia.tech",
-    secondaryLabel: "Initiatives",
-    secondaryUrl: "https://consultor-ia.tech/iniciativas/",
-    tags: ["AI Architecture", "Enterprise GenAI"],
-  },
-  {
     id: "suanpan-abacus",
     name: "Suanpan 2/5 Linear Algebra",
     badge: "Interactive App · Live",
