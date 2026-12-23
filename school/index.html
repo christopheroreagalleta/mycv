@@ -2144,7 +2144,7 @@
   loadConfig().then(loadAndRender);
 
   // ---------- Info & Guided Tour ----------
-  (function () {
+  function setupTour() {
     var TOUR_KEY = "school-reader-tour-seen";
     var modal = document.getElementById("tour-modal");
     var btnTour = document.getElementById("btn-tour");
@@ -2157,12 +2157,12 @@
     if (!modal || !btnTour) return;
 
     var STEPS = [
-      { target: "btn-toggle-sidebar", title: "1. Browse Philosophy & Case Studies", desc: "Open the Index to switch between Engineering Philosophy and the 6 Production Case Studies, or search by keyword." },
-      { target: "btn-decisiones", title: "2. Architecture Decisions & Study Questions", desc: "Click Decisions to inspect open architecture trade-offs and resolved patterns across every Case Study — and jump straight to each topic." },
-      { target: "btn-focus", title: "3. Comfort Reading Controls", desc: "Toggle Focus Mode (F key), Reading Ruler (📏), Light/Sepia/Carbon themes (🎨), and 20-20-20 break timers (☕)." },
-      { target: "btn-play", title: "4. Listen in English or Spanish", desc: "Press Read Aloud to listen with word-by-word highlighting from your current scroll position. Switch language anytime with 🌐 EN / ES." },
-      { target: "btn-byt-chat", title: "5. Ask AI (Bring Your Own Token)", desc: "Paste your Gemini, OpenAI, or Claude API key to query this knowledge base using MCP-compatible tools (listar, buscar, leer, documento_actual)." },
-      { target: "btn-download-app", title: "6. Like What You See? Get the App", desc: "Download Wrapper Learning from GitHub to run this exact Comfort Reader + local MCP Memory Server on your own notes." }
+      { target: "btn-toggle-sidebar", title: "1. Browse Philosophy & Case Studies", desc: "Open the Index to switch between Philosophy & Guide and the 6 full Case Studies with Mermaid diagrams." },
+      { target: "btn-decisiones", title: "2. Architecture Decisions Example", desc: "Click Decisions to see how this reader tracks open design questions and resolved patterns inside Markdown." },
+      { target: "btn-tools-menu", title: "3. Comfort Reading Tools", desc: "Open Tools (⚙️) for Focus Mode (F), Reading Ruler, Light/Sepia/Carbon themes, 20-20-20 breaks, and EN/ES." },
+      { target: "btn-play", title: "4. Listen in English or Spanish", desc: "Press Read Aloud to listen with word-by-word highlighting from your current scroll position." },
+      { target: "btn-byt-chat", title: "5. Ask AI (Bring Your Own Token)", desc: "Paste your Gemini, OpenAI, or Claude API key to query these documents using MCP-compatible browser tools." },
+      { target: "btn-tools-menu", title: "6. Like What You See? Get the App", desc: "Open Tools (⚙️) → Get Reader & MCP to run Wrapper Learning locally on your own notes." }
     ];
 
     var idx = 0;
@@ -2189,6 +2189,8 @@
     }
 
     function openTour() {
+      var tm = document.getElementById("tools-menu");
+      if (tm) tm.classList.remove("open");
       idx = 0;
       modal.classList.add("open");
       renderStep();
@@ -2213,7 +2215,12 @@
         setTimeout(openTour, 600);
       }
     } catch (e) {}
-  })();
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupTour);
+  } else {
+    setupTour();
+  }
 
   // Localize decision block labels rendered by upstream decisiones.js when viewing in English
   (function () {
