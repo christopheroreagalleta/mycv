@@ -11,8 +11,13 @@
       "color": "#34d399"
     },
     {
+      "id": "projects",
+      "titulo": "All Projects · Case Notes",
+      "color": "#f59e0b"
+    },
+    {
       "id": "methodology",
-      "titulo": "Reader & Agent Skills",
+      "titulo": "Reader, MCP & Skills",
       "color": "#a78bfa"
     }
   ],
