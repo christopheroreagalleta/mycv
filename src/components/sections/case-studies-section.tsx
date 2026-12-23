@@ -1,11 +1,12 @@
 'use client';
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PORTFOLIO_DATA } from "@/lib/data";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Zap, ShieldCheck } from "lucide-react";
 import Link from "next/link";
+import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
 import {
   Carousel,
   CarouselContent,
@@ -15,37 +16,68 @@ import {
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 
-export function CaseStudiesSection() {
+export function CaseStudiesSection({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { case_studies } = PORTFOLIO_DATA;
+  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
+  const [showAll, setShowAll] = useState(false);
   const plugin = useRef(
     Autoplay({ delay: 5000, stopOnInteraction: false, stopOnMouseEnter: true })
   );
 
+  useEffect(() => {
+    if (!initialFocus) {
+      setFocusSlug(getFocusSlugFromWindow());
+    }
+  }, [initialFocus]);
+
   if (!case_studies || case_studies.length === 0) return null;
+
+  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
+  const visibleStudies =
+    activeTrack && !showAll
+      ? activeTrack.caseStudyIds
+          .map((id) => case_studies.find((c) => c.id === id))
+          .filter((c): c is (typeof case_studies)[number] => Boolean(c))
+      : case_studies;
 
   return (
     <section id="case-studies" className="py-12 md:py-16 bg-secondary/30">
       <div className="container">
         <div className="mb-12 text-center">
-          <Badge variant="outline" className="mb-4 py-1 px-4 border-primary/30 text-primary">Strategic Impact</Badge>
+          <Badge variant="outline" className="mb-4 py-1 px-4 border-primary/30 text-primary">
+            {activeTrack ? `Strategic Impact · ${activeTrack.label}` : "Strategic Impact"}
+          </Badge>
           <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl font-headline text-white">
             Architecture Deep Dives
           </h2>
           <p className="mx-auto mt-4 max-w-[700px] text-muted-foreground md:text-xl">
             Real-world systems demonstrating the convergence of platform thinking and execution rigor.
           </p>
+          {activeTrack && (
+            <div className="mt-4">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() => setShowAll((prev) => !prev)}
+                className="rounded-full text-xs"
+              >
+                {showAll ? `Filter: ${activeTrack.label}` : `Show all (${case_studies.length})`}
+              </Button>
+            </div>
+          )}
         </div>
         
         <Carousel
           plugins={[plugin.current]}
           opts={{
             align: "start",
-            loop: true,
+            loop: visibleStudies.length > 2,
           }}
           className="w-full"
         >
           <CarouselContent>
-            {case_studies.map((study) => (
+            {visibleStudies.map((study) => (
               <CarouselItem key={study.id} className="md:basis-1/2">
                 <div className="p-1 h-full">
                   <Card className="relative overflow-hidden group border-white/5 bg-background/50 backdrop-blur-sm transition-all hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/5 h-full flex flex-col">

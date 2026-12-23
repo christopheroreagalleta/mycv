@@ -56,9 +56,9 @@ export default async function FocusTrackPage({
       <main className="flex-1">
         <Hero initialFocus={slug} />
         <FocusBanner initialFocus={bannerFocus} />
-        <LiveDeployedSection />
+        <LiveDeployedSection initialFocus={slug} />
         <ExecutiveSummary />
-        <CaseStudiesSection />
+        <CaseStudiesSection initialFocus={slug} />
         <TechnicalArsenal initialFocus={slug} />
         <ProjectsGrid initialFocus={slug} />
         <Experience />

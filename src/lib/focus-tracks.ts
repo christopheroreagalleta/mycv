@@ -7,6 +7,9 @@ export type FocusTrack = {
   tagline: string;
   projectKeywords: string[];
   preferredFilter: string;
+  liveProductIds: string[];
+  caseStudyIds: string[];
+  featuredProjectIds: string[];
   arsenalOrder: string[];
 };
 
@@ -19,6 +22,15 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
       "I design ontology-driven AI systems, epistemic Digital Twins, and neuro-symbolic governance that turn enterprise chaos into deterministic, auditable intelligence.",
     projectKeywords: ["ontology", "knowledge", "graph", "semantic", "auditing", "el lector", "compliance"],
     preferredFilter: "Enterprise AI",
+    liveProductIds: ["consultor-ia", "lau-quant-engine"],
+    caseStudyIds: ["deterministic-ontology-engine", "epc-knowledge-graph", "autonomous-ontology"],
+    featuredProjectIds: [
+      "ontology-creator",
+      "kg-creator",
+      "adike-legaltech",
+      "nasa-hackathon",
+      "consultor-ia-core",
+    ],
     arsenalOrder: [
       "graph_and_semantic_tech",
       "architectural_patterns",
@@ -35,6 +47,17 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
       "I build production agentic systems, Model Context Protocol (MCP) servers, and tool-use harnesses with deterministic guardrails and multi-LLM orchestration.",
     projectKeywords: ["mcp", "agent", "agentic", "llm", "gemini", "claude", "wrapper", "latam"],
     preferredFilter: "MCP & Agents",
+    liveProductIds: ["lau-quant-engine", "consultor-ia"],
+    caseStudyIds: ["automated-ai-risk-auditing", "autonomous-ontology", "deterministic-ontology-engine"],
+    featuredProjectIds: [
+      "ontology-creator",
+      "wrapper-learning-mcp",
+      "lau-local-agentic-utility",
+      "mcp-client-latam",
+      "mcp-core-contribution",
+      "qwen35-gguf-decision-probes",
+      "xook-ai",
+    ],
     arsenalOrder: [
       "architectural_patterns",
       "languages_and_frameworks",
@@ -51,6 +74,15 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
       "I architect Medallion pipelines, Databricks lakehouses, and strictly tested MLOps infrastructure backed by 1,100+ automated tests and Cloud Run deployment.",
     projectKeywords: ["medallion", "databricks", "telemetry", "auditing", "statistical", "docker", "tdd"],
     preferredFilter: "Data & Auditing",
+    liveProductIds: ["gamedeck-hub", "lau-quant-engine"],
+    caseStudyIds: ["retrospective-data-auditing", "deterministic-ontology-engine", "automated-ai-risk-auditing"],
+    featuredProjectIds: [
+      "multivariate-data-auditing",
+      "gamedeck-hub",
+      "qwen35-gguf-decision-probes",
+      "youtube-semantic-extractor",
+      "ai-social-media",
+    ],
     arsenalOrder: [
       "data_engineering_and_mlops",
       "architectural_patterns",
@@ -67,6 +99,14 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
       "I engineer quantitative wealth platforms combining Markowitz optimization, Monte Carlo simulations, VaR/LTV risk engines, and deterministic financial math.",
     projectKeywords: ["quant", "markowitz", "fintech", "math", "linear algebra", "suanpan", "lau"],
     preferredFilter: "Apps & Math",
+    liveProductIds: ["lau-quant-engine", "suanpan-abacus"],
+    caseStudyIds: ["retrospective-data-auditing", "automated-ai-risk-auditing"],
+    featuredProjectIds: [
+      "lau-local-agentic-utility",
+      "suanpan-linear-algebra",
+      "multivariate-data-auditing",
+      "qwen35-gguf-decision-probes",
+    ],
     arsenalOrder: [
       "languages_and_frameworks",
       "architectural_patterns",
@@ -83,6 +123,16 @@ export const FOCUS_TRACKS: Record<FocusSlug, FocusTrack> = {
       "I lead enterprise AI transformation for Fortune 500 organizations—combining zero-trust governance, technical academies, and measurable ROI.",
     projectKeywords: ["enterprise", "consulting", "legal", "strategy", "governance", "academy", "blend"],
     preferredFilter: "Enterprise AI",
+    liveProductIds: ["consultor-ia", "lau-quant-engine"],
+    caseStudyIds: ["enterprise-ai-capability", "automated-ai-risk-auditing", "epc-knowledge-graph"],
+    featuredProjectIds: [
+      "consultor-ia-core",
+      "adike-legaltech",
+      "gdg-speaker-mexico",
+      "mirai-innovation-mentor",
+      "xook-ai",
+      "violentometro-ai",
+    ],
     arsenalOrder: [
       "architectural_patterns",
       "graph_and_semantic_tech",

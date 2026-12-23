@@ -10,23 +10,40 @@ import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib
 
 export function ProjectsGrid({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { description, projects } = PORTFOLIO_DATA.featured_projects;
+  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
   const initialTrack = initialFocus ? resolveFocusTrack(initialFocus) : null;
   const [showAll, setShowAll] = useState(false);
-  const [activeFilter, setActiveFilter] = useState(initialTrack ? initialTrack.preferredFilter : "All");
+  const [activeFilter, setActiveFilter] = useState(initialTrack ? `Focus: ${initialTrack.label}` : "All");
   const projectsSectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     if (!initialFocus) {
       const slug = getFocusSlugFromWindow();
       const track = slug ? resolveFocusTrack(slug) : null;
-      if (track) setActiveFilter(track.preferredFilter);
+      if (track) {
+        setFocusSlug(slug);
+        setActiveFilter(`Focus: ${track.label}`);
+      }
     }
   }, [initialFocus]);
 
-  const FILTERS = ["All", "MCP & Agents", "Enterprise AI", "Data & Auditing", "Open Source", "Apps & Math"];
+  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
+  const focusFilterLabel = activeTrack ? `Focus: ${activeTrack.label}` : null;
+  const FILTERS = [
+    ...(focusFilterLabel ? [focusFilterLabel] : []),
+    "All",
+    "MCP & Agents",
+    "Enterprise AI",
+    "Data & Auditing",
+    "Open Source",
+    "Apps & Math",
+  ];
 
   const matchesFilter = (p: Project, filter: string) => {
     if (filter === "All") return true;
+    if (activeTrack && filter === focusFilterLabel) {
+      return activeTrack.featuredProjectIds.includes(p.id);
+    }
     const cat = (p.category || "").toLowerCase();
     const stack = p.technologies.map((t) => t.name.toLowerCase()).join(" ");
     if (filter === "MCP & Agents") return cat.includes("agent") || stack.includes("mcp");
@@ -65,7 +82,12 @@ export function ProjectsGrid({ initialFocus = null }: { initialFocus?: FocusSlug
       };
   });
 
-  const filteredProjects = PROJECTS.filter((p) => matchesFilter(p, activeFilter));
+  const filteredProjects =
+    activeTrack && activeFilter === focusFilterLabel
+      ? activeTrack.featuredProjectIds
+          .map((id) => PROJECTS.find((p) => p.id === id))
+          .filter((p): p is Project => Boolean(p))
+      : PROJECTS.filter((p) => matchesFilter(p, activeFilter));
   const projectsToShow = (showAll || activeFilter !== "All") ? filteredProjects : filteredProjects.slice(0, 6);
 
   const handleToggleShowAll = () => {

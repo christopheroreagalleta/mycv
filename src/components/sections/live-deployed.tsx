@@ -1,7 +1,11 @@
+'use client';
+
+import { useEffect, useState } from "react";
 import { ExternalLink, Rocket, CreditCard, Globe, LayoutDashboard } from "lucide-react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
 
 type DeployedItem = {
   id: string;
@@ -67,7 +71,24 @@ const DEPLOYED_PRODUCTS: DeployedItem[] = [
   },
 ];
 
-export function LiveDeployedSection() {
+export function LiveDeployedSection({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
+  const [focusSlug, setFocusSlug] = useState<FocusSlug | null>(initialFocus);
+  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    if (!initialFocus) {
+      setFocusSlug(getFocusSlugFromWindow());
+    }
+  }, [initialFocus]);
+
+  const activeTrack = focusSlug ? resolveFocusTrack(focusSlug) : null;
+  const visibleProducts =
+    activeTrack && !showAll
+      ? activeTrack.liveProductIds
+          .map((id) => DEPLOYED_PRODUCTS.find((p) => p.id === id))
+          .filter((p): p is DeployedItem => Boolean(p))
+      : DEPLOYED_PRODUCTS;
+
   return (
     <section id="live-products" className="py-12 md:py-20 border-b border-border/50 bg-background">
       <div className="container">
@@ -75,7 +96,9 @@ export function LiveDeployedSection() {
           <div>
             <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
               <Rocket className="h-3.5 w-3.5" />
-              <span>Deployed &amp; Ready to Use</span>
+              <span>
+                {activeTrack ? `Deployed · ${activeTrack.label}` : "Deployed & Ready to Use"}
+              </span>
             </div>
             <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl font-headline">
               Live Products &amp; Deployed Apps
@@ -84,10 +107,21 @@ export function LiveDeployedSection() {
               Direct access to production web apps, commercial SaaS platforms, and interactive tools currently live.
             </p>
           </div>
+          {activeTrack && (
+            <Button
+              type="button"
+              size="sm"
+              variant="outline"
+              onClick={() => setShowAll((prev) => !prev)}
+              className="self-start md:self-auto"
+            >
+              {showAll ? `Filter: ${activeTrack.label}` : `Show all (${DEPLOYED_PRODUCTS.length})`}
+            </Button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {DEPLOYED_PRODUCTS.map((item) => (
+          {visibleProducts.map((item) => (
             <Card
               key={item.id}
               className={`flex h-full flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
