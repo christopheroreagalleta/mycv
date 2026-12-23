@@ -1,23 +1,30 @@
 "use client";
 import Link from "next/link";
-import { Sparkles, RotateCcw } from "lucide-react";
+import { Sparkles, Layers } from "lucide-react";
 import { FOCUS_TRACKS, type FocusSlug, resolveFocusTrack, getFocusSlugFromWindow } from "@/lib/focus-tracks";
 import { useEffect, useState } from "react";
 
 type FocusBannerProps = {
-  initialFocus?: FocusSlug | null;
+  initialFocus?: FocusSlug | "all" | null;
 };
 
 export function FocusBanner({ initialFocus = null }: FocusBannerProps) {
-  const [activeSlug, setActiveSlug] = useState<FocusSlug | null>(initialFocus);
+  const [activeSlug, setActiveSlug] = useState<FocusSlug | "all" | null>(initialFocus);
 
   useEffect(() => {
     if (!initialFocus) {
-      setActiveSlug(getFocusSlugFromWindow());
+      const fromUrl = getFocusSlugFromWindow();
+      if (fromUrl) {
+        setActiveSlug(fromUrl);
+      } else if (typeof window !== "undefined") {
+        const params = new URLSearchParams(window.location.search);
+        const raw = (params.get("focus") || params.get("stack") || params.get("track") || "").trim().toLowerCase();
+        if (raw === "all") setActiveSlug("all");
+      }
     }
   }, [initialFocus]);
 
-  const activeTrack = activeSlug ? resolveFocusTrack(activeSlug) : null;
+  const activeTrack = activeSlug && activeSlug !== "all" ? resolveFocusTrack(activeSlug) : null;
 
   return (
     <section className="border-y border-border/50 bg-secondary/40 py-4">
@@ -27,7 +34,9 @@ export function FocusBanner({ initialFocus = null }: FocusBannerProps) {
           <span>
             {activeTrack
               ? `Tailored view: ${activeTrack.label}`
-              : "Filter portfolio by focus:"}
+              : activeSlug === "all"
+                ? "Viewing: Complete Portfolio (All)"
+                : "Choose a focus to explore (or Conoce más):"}
           </span>
         </div>
 
@@ -48,15 +57,17 @@ export function FocusBanner({ initialFocus = null }: FocusBannerProps) {
               </Link>
             );
           })}
-          {activeTrack && (
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium text-muted-foreground hover:text-primary border border-border/70 bg-background/40"
-            >
-              <RotateCcw className="h-3 w-3" />
-              All
-            </Link>
-          )}
+          <Link
+            href="/focus/all"
+            className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium transition-colors border ${
+              activeSlug === "all"
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-background/60 text-muted-foreground border-border hover:border-primary/50 hover:text-foreground"
+            }`}
+          >
+            <Layers className="h-3 w-3" />
+            Conoce más (All)
+          </Link>
         </div>
       </div>
     </section>

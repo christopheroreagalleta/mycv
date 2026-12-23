@@ -19,7 +19,7 @@ import { BeyondTheCode } from "@/components/sections/beyond-the-code";
 import { FOCUS_TRACKS, type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
 
 export function generateStaticParams() {
-  return Object.keys(FOCUS_TRACKS).map((track) => ({ track }));
+  return [...Object.keys(FOCUS_TRACKS), "all"].map((track) => ({ track }));
 }
 
 export async function generateMetadata({
@@ -28,6 +28,9 @@ export async function generateMetadata({
   params: Promise<{ track: string }>;
 }): Promise<Metadata> {
   const { track } = await params;
+  if (track === "all") {
+    return { title: "Christopher Orea — Full Portfolio (All)" };
+  }
   const resolved = resolveFocusTrack(track);
   return {
     title: resolved
@@ -43,15 +46,16 @@ export default async function FocusTrackPage({
   params: Promise<{ track: string }>;
 }) {
   const { track } = await params;
-  const resolved = resolveFocusTrack(track);
+  const resolved = track === "all" ? null : resolveFocusTrack(track);
   const slug: FocusSlug | null = resolved ? resolved.slug : null;
+  const bannerFocus: FocusSlug | "all" | null = track === "all" ? "all" : slug;
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <Header />
       <main className="flex-1">
         <Hero initialFocus={slug} />
-        <FocusBanner initialFocus={slug} />
+        <FocusBanner initialFocus={bannerFocus} />
         <LiveDeployedSection />
         <ExecutiveSummary />
         <CaseStudiesSection />

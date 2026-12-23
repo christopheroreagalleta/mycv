@@ -130,3 +130,11 @@ export function getFocusSlugFromWindow(): FocusSlug | null {
   const raw = params.get("focus") || params.get("stack") || params.get("track");
   return resolveFocusTrack(raw)?.slug ?? null;
 }
+
+export function isFocusExpandedFromWindow(): boolean {
+  if (typeof window === "undefined") return false;
+  const params = new URLSearchParams(window.location.search);
+  const raw = (params.get("focus") || params.get("stack") || params.get("track") || "").trim().toLowerCase();
+  if (!raw) return false;
+  return raw === "all" || resolveFocusTrack(raw) !== null;
+}

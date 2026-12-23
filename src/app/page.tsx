@@ -3,6 +3,7 @@ import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
 import { FocusBanner } from "@/components/sections/focus-banner";
+import { FocusGate } from "@/components/sections/focus-gate";
 import { LiveDeployedSection } from "@/components/sections/live-deployed";
 import { ProjectsGrid } from "@/components/sections/projects-grid";
 import { CaseStudiesSection } from "@/components/sections/case-studies-section";
@@ -53,19 +54,21 @@ export default async function Home() {
       <main className="flex-1">
         <Hero />
         <FocusBanner />
-        <LiveDeployedSection />
-        <ExecutiveSummary />
-        <CaseStudiesSection />
-        <TechnicalArsenal />
-        <ProjectsGrid />
-        <MediumPosts posts={posts} />
-        <Experience />
-        <Consulting />
-        <Education />
-        <Certifications />
-        <Awards />
-        <CommunityLeadership />
-        <BeyondTheCode />
+        <FocusGate>
+          <LiveDeployedSection />
+          <ExecutiveSummary />
+          <CaseStudiesSection />
+          <TechnicalArsenal />
+          <ProjectsGrid />
+          <MediumPosts posts={posts} />
+          <Experience />
+          <Consulting />
+          <Education />
+          <Certifications />
+          <Awards />
+          <CommunityLeadership />
+          <BeyondTheCode />
+        </FocusGate>
       </main>
       <Footer />
       <FloatingNav />
