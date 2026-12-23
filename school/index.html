@@ -2235,10 +2235,12 @@
       };
       Array.prototype.forEach.call(root.querySelectorAll(".tema-res-label, .dec-alldone, .dec-badge, .dec-status"), function (el) {
         var t = (el.textContent || "").trim();
-        if (map[t]) el.textContent = map[t];
+        if (map[t] && t !== map[t]) el.textContent = map[t];
       });
       Array.prototype.forEach.call(root.querySelectorAll(".dec-count"), function (el) {
-        el.textContent = (el.textContent || "").replace(/(\d+)\s+de\s+(\d+)\s+decididos/i, "$1 of $2 resolved");
+        var prev = el.textContent || "";
+        var next = prev.replace(/(\d+)\s+de\s+(\d+)\s+decididos/i, "$1 of $2 resolved");
+        if (next !== prev) el.textContent = next;
       });
     }
     var docEl = document.getElementById("doc");
