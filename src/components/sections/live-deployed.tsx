@@ -9,6 +9,14 @@ import { type FocusSlug, resolveFocusTrack } from "@/lib/focus-tracks";
 import { useFocus } from "@/lib/focus-context";
 import { PORTFOLIO_DATA } from "@/lib/data";
 import type { LiveDeployedProduct } from "@/lib/types";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  CarouselIndicators,
+} from "@/components/ui/carousel";
 
 export function LiveDeployedSection({ initialFocus = null }: { initialFocus?: FocusSlug | null }) {
   const { activeSlug } = useFocus();
@@ -56,65 +64,79 @@ export function LiveDeployedSection({ initialFocus = null }: { initialFocus?: Fo
           )}
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          {visibleProducts.map((item) => (
-            <Card
-              key={item.id}
-              className={`flex h-full flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
-                item.isCommercial
-                  ? "border-primary/40 bg-card shadow-md shadow-primary/5"
-                  : "border-border/70 bg-card/80"
-              }`}
-            >
-              <CardHeader className="pb-3">
-                <div className="mb-2 flex items-center justify-between gap-2">
-                  <Badge
-                    variant={item.isCommercial ? "default" : "secondary"}
-                    className="gap-1.5 text-xs"
+        <Carousel
+          opts={{
+            align: "start",
+            loop: visibleProducts.length > 2,
+          }}
+          className="w-full"
+        >
+          <CarouselContent>
+            {visibleProducts.map((item) => (
+              <CarouselItem key={item.id} className="md:basis-1/2">
+                <div className="p-1 h-full">
+                  <Card
+                    className={`flex h-full flex-col transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg ${
+                      item.isCommercial
+                        ? "border-primary/40 bg-card shadow-md shadow-primary/5"
+                        : "border-border/70 bg-card/80"
+                    }`}
                   >
-                    {item.isCommercial ? (
-                      <CreditCard className="h-3 w-3" />
-                    ) : (
-                      <Globe className="h-3 w-3" />
-                    )}
-                    {item.badge}
-                  </Badge>
-                </div>
-                <CardTitle className="text-2xl">{item.name}</CardTitle>
-                <CardDescription className="pt-1 text-sm leading-relaxed">
-                  {item.description}
-                </CardDescription>
-              </CardHeader>
+                    <CardHeader className="pb-3">
+                      <div className="mb-2 flex items-center justify-between gap-2">
+                        <Badge
+                          variant={item.isCommercial ? "default" : "secondary"}
+                          className="gap-1.5 text-xs"
+                        >
+                          {item.isCommercial ? (
+                            <CreditCard className="h-3 w-3" />
+                          ) : (
+                            <Globe className="h-3 w-3" />
+                          )}
+                          {item.badge}
+                        </Badge>
+                      </div>
+                      <CardTitle className="text-2xl">{item.name}</CardTitle>
+                      <CardDescription className="pt-1 text-sm leading-relaxed">
+                        {item.description}
+                      </CardDescription>
+                    </CardHeader>
 
-              <CardContent className="pb-4">
-                <div className="flex flex-wrap gap-1.5">
-                  {item.tags.map((tag) => (
-                    <Badge key={tag} variant="outline" className="text-xs font-normal">
-                      {tag}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
+                    <CardContent className="pb-4">
+                      <div className="flex flex-wrap gap-1.5">
+                        {item.tags.map((tag) => (
+                          <Badge key={tag} variant="outline" className="text-xs font-normal">
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    </CardContent>
 
-              <CardFooter className="mt-auto flex flex-wrap gap-3 pt-2">
-                <Button asChild size="sm" className="gap-2">
-                  <a href={item.primaryUrl} target="_blank" rel="noopener noreferrer">
-                    {item.primaryLabel}
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </Button>
-                {item.secondaryUrl && item.secondaryLabel && (
-                  <Button asChild size="sm" variant="outline" className="gap-2">
-                    <a href={item.secondaryUrl} target="_blank" rel="noopener noreferrer">
-                      <LayoutDashboard className="h-3.5 w-3.5" />
-                      {item.secondaryLabel}
-                    </a>
-                  </Button>
-                )}
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
+                    <CardFooter className="mt-auto flex flex-wrap gap-3 pt-2">
+                      <Button asChild size="sm" className="gap-2">
+                        <a href={item.primaryUrl} target="_blank" rel="noopener noreferrer">
+                          {item.primaryLabel}
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      </Button>
+                      {item.secondaryUrl && item.secondaryLabel && (
+                        <Button asChild size="sm" variant="outline" className="gap-2">
+                          <a href={item.secondaryUrl} target="_blank" rel="noopener noreferrer">
+                            <LayoutDashboard className="h-3.5 w-3.5" />
+                            {item.secondaryLabel}
+                          </a>
+                        </Button>
+                      )}
+                    </CardFooter>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
+          <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2 hidden md:inline-flex" />
+          <CarouselIndicators />
+        </Carousel>
       </div>
     </section>
   );
