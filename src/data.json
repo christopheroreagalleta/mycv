@@ -1425,6 +1425,39 @@
       "tags": ["PWA", "NTAG215 NFC", "Medallion Pipeline"]
     },
     {
+      "id": "qwen35-gguf-layer-flow",
+      "name": "Qwen 3.5 GGUF Layer Flow",
+      "badge": "AI Interpretability · Live",
+      "description": "Interactive layer-by-layer multivariate audit visualizer for Qwen 3.5 9B (.gguf) weights via direct mmap inspection and statistical analysis.",
+      "primaryLabel": "Open Visualizer",
+      "primaryUrl": "https://christopheroreagalleta.github.io/qwen35-gguf-layer-flow/",
+      "secondaryLabel": "GitHub Repo",
+      "secondaryUrl": "https://github.com/christopheroreagalleta/qwen35-gguf-layer-flow",
+      "tags": ["GGUF / mmap", "Mechanistic AI", "Interactive HTML"]
+    },
+    {
+      "id": "latam-ia-mcp-client",
+      "name": "LATAM IA: MCP Client",
+      "badge": "Open Source · Live",
+      "description": "Universal open-source web client for connecting to global Model Context Protocol (MCP) servers and LLMs from any device across Latin America.",
+      "primaryLabel": "Launch Client",
+      "primaryUrl": "https://christopheroreagalleta.github.io/Latam-IA-MCP-client/",
+      "secondaryLabel": "GitHub Repo",
+      "secondaryUrl": "https://github.com/christopheroreagalleta/Latam-IA-MCP-client",
+      "tags": ["TypeScript", "MCP", "Gemini API"]
+    },
+    {
+      "id": "harmony-app",
+      "name": "Harmony App (TonnetzViz)",
+      "badge": "Interactive Audio/Math · Live",
+      "description": "Interactive Neo-Riemannian Tonnetz harmonic lattice visualizer for exploring chord progressions, voice leading, and musical geometry.",
+      "primaryLabel": "Launch App",
+      "primaryUrl": "https://christopheroreagalleta.github.io/harmony-app/",
+      "secondaryLabel": "GitHub Repo",
+      "secondaryUrl": "https://github.com/christopheroreagalleta/harmony-app",
+      "tags": ["Tonnetz", "Music Theory", "Web Audio"]
+    },
+    {
       "id": "suanpan-abacus",
       "name": "Suanpan 2/5 Linear Algebra",
       "badge": "Interactive App · Live",
