@@ -46,12 +46,6 @@ export function Footer() {
           >
             Upcoming Book
           </Link>
-          <a
-            href="/wrapped/"
-            className="text-xs text-muted-foreground underline underline-offset-4 hover:text-primary transition-colors"
-          >
-            2026 Wrapped
-          </a>
           <Link
             href="/privacy"
             className="text-xs text-muted-foreground underline underline-offset-4 hover:text-primary transition-colors"
