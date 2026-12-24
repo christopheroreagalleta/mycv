@@ -366,9 +366,12 @@
     var btnSend = document.getElementById("byt-send");
     var logEl = document.getElementById("byt-log");
     var btnMcp = document.getElementById("byt-mcp-toggle");
+    var btnClear = document.getElementById("byt-clear");
     var mcpBox = document.getElementById("byt-mcp-box");
 
     if (!btnOpen || !drawer) return;
+
+    var initialBotHtml = logEl && logEl.firstElementChild ? logEl.firstElementChild.outerHTML : "";
 
     try {
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -399,12 +402,26 @@
         mcpBox.style.display = mcpBox.style.display === "none" ? "block" : "none";
       });
     }
+    if (btnClear && logEl) {
+      btnClear.addEventListener("click", function () {
+        chatHistory = [];
+        logEl.innerHTML = initialBotHtml;
+      });
+    }
 
-    function appendMsg(cls, text) {
+    function appendMsg(cls, text, toolsUsed) {
       var div = document.createElement("div");
       div.className = "byt-msg " + cls;
       if (cls === "byt-bot") {
-        div.innerHTML = simpleMarkdown(text);
+        var badges = "";
+        if (toolsUsed && toolsUsed.length) {
+          var uniq = [];
+          toolsUsed.forEach(function (t) { if (uniq.indexOf(t) < 0) uniq.push(t); });
+          badges = '<div class="byt-tools">' + uniq.map(function (t) {
+            return '<span class="byt-tool-badge">Tool: ' + t + '</span>';
+          }).join("") + "</div>";
+        }
+        div.innerHTML = badges + simpleMarkdown(text);
       } else {
         div.textContent = text;
       }
@@ -425,11 +442,13 @@
       inPrompt.value = "";
       appendMsg("byt-user", q);
       chatHistory.push({ role: "user", content: q });
-      var thinking = appendMsg("byt-tool", "Thinking with MCP tools...");
+      var thinking = appendMsg("byt-tool", "Thinking...");
       btnSend.disabled = true;
 
-      var onTool = function (name, args) {
-        appendMsg("byt-tool", "MCP Tool: " + name + "(" + JSON.stringify(args) + ")");
+      var toolsUsed = [];
+      var onTool = function (name) {
+        toolsUsed.push(name);
+        if (thinking) thinking.textContent = "Reading notes (" + name + ")...";
       };
 
       var provider = selProvider.value;
@@ -442,7 +461,7 @@
       call.then(function (ans) {
         if (thinking && thinking.parentNode) thinking.parentNode.removeChild(thinking);
         chatHistory.push({ role: "assistant", content: ans });
-        appendMsg("byt-bot", ans);
+        appendMsg("byt-bot", ans, toolsUsed);
       }).catch(function (err) {
         if (thinking && thinking.parentNode) thinking.parentNode.removeChild(thinking);
         appendMsg("byt-err", "Error: " + (err.message || err));
