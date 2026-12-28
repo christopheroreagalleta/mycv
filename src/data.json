@@ -755,21 +755,25 @@
       },
       {
         "id": "ontology-creator",
-        "title": "Ontology MCP Generator & Epistemic Digital Twin",
+        "title": "Aletheia World Model — Epistemic Digital Twin",
         "year": 2026,
         "category": "Enterprise AI Solutions",
-        "description": "Built a full-stack Epistemic Digital Twin platform that transforms unstructured or scanned PDFs and daily Markdown notes into interactive force-directed ontologies. Features token-gated dual HTTP Streamable MCP servers (Action + Latent), no-code webhooks with automatic graph alert propagation, multi-tenant Firestore/GCS registries, and an explainable AI chat with live Mermaid diagrams, tool-call traces, 50/50 split-screen source PDF/Markdown viewer, and per-turn token/cost telemetry.",
+        "description": "Built a full-stack Epistemic Digital Twin SaaS that transforms unstructured or scanned documents and daily Markdown notes into interactive force-directed ontologies. Features token-gated dual HTTP Streamable MCP servers, no-code webhooks with automatic graph alert propagation, multi-tenant isolation with tiered plans, and an explainable AI chat with live Mermaid diagrams, tool-call traces, split-screen source viewing, and per-turn token/cost telemetry.",
         "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/Ontology.png",
         "tech_stack": [
           "MCP (HTTP Streamable)",
           "Neo4j",
-          "PyTorch Latent Space",
+          "Latent Space Geometry",
           "FastAPI",
           "React + TypeScript",
-          "Firestore & GCS",
+          "Cloud-Native Multi-Tenant",
           "Mermaid"
         ],
         "links": [
+          {
+            "type": "Live App",
+            "url": "https://aletheia-16.web.app/"
+          },
           {
             "type": "More Info",
             "url": "https://lnkd.in/p/eZszJ6Kb"
@@ -1400,6 +1404,18 @@
     ]
   },
   "live_deployed_products": [
+    {
+      "id": "aletheia-world-model",
+      "name": "Aletheia World Model",
+      "badge": "Commercial SaaS · Live",
+      "isCommercial": true,
+      "description": "Epistemic Digital Twin SaaS that transforms unstructured documents and daily notes into interactive knowledge graphs and living ontologies. Includes dual MCP servers, no-code webhooks, tiered plans, and an explainable AI assistant.",
+      "primaryLabel": "Open Live App",
+      "primaryUrl": "https://aletheia-16.web.app/",
+      "secondaryLabel": "Request Quote",
+      "secondaryUrl": "https://wa.me/524422323179?text=Hello%2C%20I%20would%20like%20to%20request%20a%20quote%20for%20Aletheia%20World%20Model.",
+      "tags": ["Epistemic Digital Twin", "Dual MCP", "Neo4j", "SaaS"]
+    },
     {
       "id": "lau-quant-engine",
       "name": "LAU Quant Engine",
