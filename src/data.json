@@ -763,7 +763,7 @@
         "tech_stack": [
           "MCP (HTTP Streamable)",
           "Neo4j",
-          "Latent Space Geometry",
+          "Semantic Graphs",
           "FastAPI",
           "React + TypeScript",
           "Cloud-Native Multi-Tenant",
