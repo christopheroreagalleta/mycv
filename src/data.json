@@ -759,7 +759,7 @@
         "year": 2026,
         "category": "Enterprise AI Solutions",
         "description": "Built a full-stack GraphRAG & Epistemic Digital Twin SaaS that turns unstructured legal/enterprise documents and Markdown notes into emergent ontologies via Qwen Layer-20 embeddings, SVD dynamic clustering, Spherical K-Means, and a pure-NumPy TransE directional engine (||E[h]+R[r]-E[t]||) with an Uncertainty Radar & live triplet auditor. Features dual Streamable HTTP MCP servers, Spanish plural/accent-normalized search, what-if impact simulation, split-screen source viewing, and multi-tenant isolation.",
-        "src": "https://raw.githubusercontent.com/christopheroreagalleta/mycv/refs/heads/master/public/playground_assets/Ontology.png",
+        "src": "/playground_assets/aletheia-world-model.jpg",
         "tech_stack": [
           "MCP (HTTP Streamable)",
           "Neo4j",
