@@ -758,16 +758,16 @@
         "title": "Aletheia World Model — Epistemic Digital Twin",
         "year": 2026,
         "category": "Enterprise AI Solutions",
-        "description": "Built a full-stack GraphRAG & Epistemic Digital Twin SaaS that turns unstructured legal/enterprise documents and Markdown notes into emergent ontologies via Qwen Layer-20 embeddings, SVD dynamic clustering, Spherical K-Means, and a pure-NumPy TransE directional engine (||E[h]+R[r]-E[t]||) with an Uncertainty Radar & live triplet auditor. Features dual Streamable HTTP MCP servers, Spanish plural/accent-normalized search, what-if impact simulation, split-screen source viewing, and multi-tenant isolation.",
+        "description": "Built a full-stack GraphRAG & Epistemic Digital Twin SaaS that transforms unstructured enterprise documents and daily notes into interactive knowledge maps with live uncertainty auditing and what-if impact simulation. Features dual Streamable HTTP MCP servers, no-code event alerts, split-screen source citations, and cloud-native multi-tenant isolation.",
         "src": "/playground_assets/aletheia-world-model.jpg",
         "tech_stack": [
           "MCP (HTTP Streamable)",
           "Neo4j",
-          "Qwen L20 + SVD",
-          "TransE (Pure NumPy)",
+          "Semantic Graphs",
           "FastAPI",
           "React + TypeScript",
-          "Cloud-Native Multi-Tenant"
+          "Cloud-Native Multi-Tenant",
+          "Mermaid"
         ],
         "links": [
           {
